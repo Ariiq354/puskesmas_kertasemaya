@@ -48,7 +48,7 @@ export default function Header() {
             />
           </Link>
           <Link
-            href="https://www.youtube.com/@PuskesmasKertasemaya/"
+            href="https://www.youtube.com/@KertasemayaPuskesmas"
             className="inline-flex items-center"
             target="_blank"
             aria-label="youtube link"

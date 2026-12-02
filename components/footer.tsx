@@ -57,7 +57,7 @@ export default function Footer() {
                 <Image src="/instagram.webp" width={50} height={50} alt="" />
               </Link>
               <Link
-                href="https://www.youtube.com/@PuskesmasKertasemaya"
+                href="https://www.youtube.com/@KertasemayaPuskesmas"
                 target="_blank"
                 aria-label="youtube link"
               >
