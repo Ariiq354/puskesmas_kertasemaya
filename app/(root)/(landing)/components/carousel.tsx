@@ -68,7 +68,7 @@ export default function Carousel() {
             <div className="font-bold mb-4 text-2xl">Jam Pelayanan</div>
             <div className="flex gap-1 justify-between border-red-600 border-b-2 text-lg">
               <div>Senin – Kamis</div>
-              <div>07.30 -14.00 WIB</div>
+              <div>07.30 - 14.30 WIB</div>
             </div>
             <div className="flex justify-between border-red-600 border-b-2 text-lg">
               <div>Jumat</div>

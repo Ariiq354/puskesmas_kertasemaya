@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { AiFillPhone } from "react-icons/ai";
-import { FaLocationDot } from "react-icons/fa6";
+import { FaLocationDot, FaTiktok } from "react-icons/fa6";
 
 export default function Header() {
   return (
@@ -49,7 +49,7 @@ export default function Header() {
           </Link>
           <Link
             href="https://www.youtube.com/@KertasemayaPuskesmas"
-            className="inline-flex items-center"
+            className="inline-flex items-center mr-6"
             target="_blank"
             aria-label="youtube link"
           >
@@ -59,6 +59,14 @@ export default function Header() {
               height={20}
               alt="Youtube Icon"
             />
+          </Link>
+          <Link
+            href="https://www.tiktok.com/@puskesmas.kertasemaya"
+            className="inline-flex items-center"
+            target="_blank"
+            aria-label="TikTok Puskesmas Kertasemaya"
+          >
+            <FaTiktok size={20} />
           </Link>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { FaLocationDot, FaPhone } from "react-icons/fa6";
+import { FaLocationDot, FaPhone, FaTiktok } from "react-icons/fa6";
 import { HiMail } from "react-icons/hi";
 import Link from "next/link";
 import Image from "next/image";
@@ -39,7 +39,7 @@ export default function Footer() {
               0821-1889-4770
             </p>
           </div>
-          <div className="w-[10rem]">
+          <div className="w-52">
             <p className="text-white mb-4 text-3xl font-bold">Follow Us</p>
             <div className="flex gap-6 text-white items-center">
               <Link
@@ -68,6 +68,13 @@ export default function Footer() {
                   alt=""
                   className="w-auto h-auto"
                 />
+              </Link>
+              <Link
+                href="https://www.tiktok.com/@puskesmas.kertasemaya"
+                target="_blank"
+                aria-label="TikTok Puskesmas Kertasemaya"
+              >
+                <FaTiktok size={34} />
               </Link>
             </div>
           </div>
