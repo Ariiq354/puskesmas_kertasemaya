@@ -1,13 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { useState } from "react";
-
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
+import { FiChevronDown } from "react-icons/fi";
+import { AiOutlineMenu } from "react-icons/ai";
 
 import { NavMenu } from "@/constant";
-import { FiChevronDown } from "react-icons/fi";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { AiOutlineMenu } from "react-icons/ai";
 import {
   Sheet,
   SheetClose,
@@ -27,8 +28,9 @@ export default function Navlink({ classname }: { classname?: string }) {
   const [isHovered, setIsHovered] = useState(false);
 
   const handleHover = () => {
-    setIsHovered(!isHovered);
+    setIsHovered((prev) => !prev);
   };
+
   return (
     <>
       {/* Desktop NavLink */}
@@ -55,7 +57,7 @@ export default function Navlink({ classname }: { classname?: string }) {
                 transition={{ duration: 0.3 }}
                 className="group-hover:block hidden absolute z-10 top-[4rem] w-56 bg-white rounded-md overflow-hidden shadow-md"
               >
-                {item.submenu!.map((subMenu) => (
+                {item.submenu?.map((subMenu) => (
                   <Link key={subMenu.title} href={subMenu.href}>
                     <div className="p-3 hover:bg-red-900 hover:text-white transition-colors duration-200">
                       {subMenu.title}
@@ -64,14 +66,11 @@ export default function Navlink({ classname }: { classname?: string }) {
                 ))}
               </motion.div>
             </div>
-          )
+          ),
         )}
         <Link
-          href={"/login"}
-          className={cn(
-            buttonVariants(),
-            "bg-red-900 text-white hover:bg-red-900"
-          )}
+          href="/login"
+          className={cn(buttonVariants(), "bg-red-900 text-white hover:bg-red-900")}
           target="_blank"
         >
           Log In
@@ -81,40 +80,40 @@ export default function Navlink({ classname }: { classname?: string }) {
       {/* Mobile Navlink */}
       <div className="block md:hidden">
         <Sheet>
-          <SheetTrigger title="Menu">
+          <SheetTrigger title="Menu" aria-label="Menu">
             <AiOutlineMenu size={25} />
           </SheetTrigger>
           <SheetContent>
             <SheetHeader>
               <SheetTitle>Menu</SheetTitle>
             </SheetHeader>
-            {NavMenu.map((item) =>
-              item.href ? (
-                <SheetClose key={item.href} asChild>
-                  <Link href={item.href} className="flex items-center">
+            <div className="px-4">
+              {NavMenu.map((item) =>
+                item.href ? (
+                  <SheetClose
+                    key={item.href}
+                    render={<Link href={item.href} className="flex items-center" />}
+                  >
                     <div className="w-full border-b py-4">{item.title}</div>
-                  </Link>
-                </SheetClose>
-              ) : (
-                <Accordion
-                  key={item.href}
-                  type="single"
-                  collapsible
-                  className="w-full"
-                >
-                  <AccordionItem value="item-1">
-                    <AccordionTrigger>{item.title}</AccordionTrigger>
-                    {item.submenu!.map((subMenu) => (
-                      <Link key={subMenu.href} href={subMenu.href}>
-                        <AccordionContent>
-                          <SheetClose>{subMenu.title}</SheetClose>
+                  </SheetClose>
+                ) : (
+                  <Accordion key={item.title} className="w-full">
+                    <AccordionItem value="item-1">
+                      <AccordionTrigger>{item.title}</AccordionTrigger>
+                      {item.submenu?.map((subMenu) => (
+                        <AccordionContent key={subMenu.href}>
+                          <SheetClose
+                            render={<Link href={subMenu.href} className="block w-full" />}
+                          >
+                            {subMenu.title}
+                          </SheetClose>
                         </AccordionContent>
-                      </Link>
-                    ))}
-                  </AccordionItem>
-                </Accordion>
-              )
-            )}
+                      ))}
+                    </AccordionItem>
+                  </Accordion>
+                ),
+              )}
+            </div>
           </SheetContent>
         </Sheet>
       </div>

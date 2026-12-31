@@ -1,10 +1,11 @@
-import prismadb from "@/lib/prismadb";
+import { db } from "@/db";
+import { tbTestimoni } from "@/db/schema";
 import { Client } from "./components/client";
 
 export const revalidate = 0;
 
 export default async function Dashboard() {
-  const data = await prismadb.tb_testimoni.findMany({});
+  const data = await db.select().from(tbTestimoni);
 
   return (
     <div className="flex-col">

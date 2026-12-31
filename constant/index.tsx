@@ -1,9 +1,4 @@
-import {
-  BiHome,
-  BiImageAdd,
-  BiVideoPlus,
-  BiMessageDetail,
-} from "react-icons/bi";
+import { BiHome, BiImageAdd, BiVideoPlus, BiMessageDetail } from "react-icons/bi";
 import { HiOutlineNewspaper } from "react-icons/hi";
 
 export const Menus = [

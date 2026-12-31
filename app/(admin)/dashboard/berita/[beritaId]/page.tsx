@@ -1,18 +1,17 @@
-import prismadb from "@/lib/prismadb";
+import { eq } from "drizzle-orm";
+
+import { db } from "@/db";
+import { tbBerita } from "@/db/schema";
 import { BeritaForm } from "./components/berita-form";
 
-const Dashboard = async ({ params }: { params: { beritaId: string } }) => {
-  let beritaId = 0;
+const Dashboard = async ({ params }: { params: Promise<{ beritaId: string }> }) => {
+  const { beritaId: beritaIdParam } = await params;
+  const parsedId = beritaIdParam !== "new" ? Number.parseInt(beritaIdParam, 10) : Number.NaN;
 
-  if (params.beritaId !== "new") {
-    beritaId = parseInt(params.beritaId);
-  }
-
-  const berita = await prismadb.tb_berita.findUnique({
-    where: {
-      id_berita: beritaId,
-    },
-  });
+  const berita = Number.isNaN(parsedId)
+    ? null
+    : ((await db.select().from(tbBerita).where(eq(tbBerita.id_berita, parsedId)).limit(1))[0] ??
+      null);
 
   return (
     <div className="flex-col">
@@ -22,4 +21,5 @@ const Dashboard = async ({ params }: { params: { beritaId: string } }) => {
     </div>
   );
 };
+
 export default Dashboard;

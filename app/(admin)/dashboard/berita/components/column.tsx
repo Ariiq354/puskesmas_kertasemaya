@@ -1,9 +1,10 @@
 "use client";
 
-import { ColumnDef } from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import type { DataTableFeatures } from "@/components/ui/data-table";
 
 import { CellAction } from "./cell-action";
 
@@ -13,7 +14,7 @@ export type BeritaColumn = {
   penulis: string;
 };
 
-export const columns: ColumnDef<BeritaColumn>[] = [
+export const columns: ColumnDef<DataTableFeatures, BeritaColumn>[] = [
   {
     accessorKey: "id_berita",
     header: ({ column }) => {
@@ -50,7 +51,7 @@ export const columns: ColumnDef<BeritaColumn>[] = [
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Name
+          Penulis
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       );

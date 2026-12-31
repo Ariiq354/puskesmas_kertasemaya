@@ -9,11 +9,11 @@ import {
   CarouselPrevious,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { tb_testimoni } from "@prisma/client";
+import type { TbTestimoni } from "@/db/schema";
 import { useEffect, useState } from "react";
 
 export default function Testimoni() {
-  const [data, setData] = useState<tb_testimoni[] | null>(null);
+  const [data, setData] = useState<TbTestimoni[] | null>(null);
 
   useEffect(() => {
     fetch("/api/testimoni", {
@@ -21,8 +21,8 @@ export default function Testimoni() {
       cache: "no-store",
     })
       .then((res) => res.json())
-      .then((data) => {
-        setData(data);
+      .then((items) => {
+        setData(items);
       });
   }, []);
 
@@ -37,16 +37,11 @@ export default function Testimoni() {
               <CarouselItem className="basis-1/3" key={item.id_testimoni}>
                 <Card className="border-0 h-full">
                   <CardContent className="flex items-center justify-between flex-col p-4 h-full gap-4">
-                    <div className="text-justify opacity-60">
-                      “{item.message}”
-                    </div>
+                    <div className="text-justify opacity-60">“{item.message}”</div>
                     <div className="flex justify-center items-center flex-col gap-4">
                       <div>
                         <Avatar className="w-20 h-20 border-4 border-red-700">
-                          <AvatarImage
-                            src={item.path_image}
-                            alt="person image"
-                          />
+                          <AvatarImage src={item.path_image} alt="person image" />
                         </Avatar>
                       </div>
                       <div className="text-xl">{item.nama}</div>

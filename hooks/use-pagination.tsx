@@ -5,11 +5,7 @@ const range = (start: number, end: number) => {
   return Array.from({ length }, (_, idx) => idx + start);
 };
 
-export function usePagination<T>(
-  data: T[],
-  itemsPerPage: number,
-  siblingCount: number
-) {
+export function usePagination<T>(data: T[], itemsPerPage: number, siblingCount: number) {
   const [currentPage, setCurrentPage] = useState(1);
 
   const handlePreviousPage = () => {
@@ -22,7 +18,7 @@ export function usePagination<T>(
 
   const currentData = data.slice(
     (currentPage - 1) * itemsPerPage,
-    (currentPage - 1) * itemsPerPage + itemsPerPage
+    (currentPage - 1) * itemsPerPage + itemsPerPage,
   );
 
   const paginationRange = useMemo(() => {
@@ -36,10 +32,7 @@ export function usePagination<T>(
 
     // Calculate left and right sibling index and make sure they are within range 1 and totalPageCount
     const leftSiblingIndex = Math.max(currentPage - siblingCount, 1);
-    const rightSiblingIndex = Math.min(
-      currentPage + siblingCount,
-      totalPageCount
-    );
+    const rightSiblingIndex = Math.min(currentPage + siblingCount, totalPageCount);
 
     // We do not show dots just when there is just one page number to be inserted between the extremes of sibling and the page limits i.e 1 and totalPageCount. Hence we are using leftSiblingIndex > 2 and rightSiblingIndex < totalPageCount - 2
     const shouldShowLeftDots = leftSiblingIndex > 2;
@@ -59,10 +52,7 @@ export function usePagination<T>(
     // Case 3: No right dots to show, but left dots to be shown
     if (shouldShowLeftDots && !shouldShowRightDots) {
       let rightItemCount = 2 + 2 * siblingCount;
-      let rightRange = range(
-        totalPageCount - rightItemCount + 1,
-        totalPageCount
-      );
+      let rightRange = range(totalPageCount - rightItemCount + 1, totalPageCount);
       return [firstPageIndex, "...", ...rightRange];
     }
 

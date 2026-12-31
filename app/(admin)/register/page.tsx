@@ -1,64 +1,42 @@
 "use client";
 
-import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import toast from "react-hot-toast";
+import { useForm } from "@tanstack/react-form";
+import { toast } from "sonner";
 import axios, { AxiosError } from "axios";
 import { Loader2 } from "lucide-react";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { registerSchema } from "@/validator/auth";
 
-type Input = z.infer<typeof registerSchema>;
-
 export default function Register() {
   const router = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
 
-  const form = useForm<Input>({
-    resolver: zodResolver(registerSchema),
+  const form = useForm({
     defaultValues: {
       username: "",
       email: "",
       password: "",
       confirmPassword: "",
     },
-  });
-
-  const onSubmit = async (data: Input, e: any) => {
-    e.preventDefault();
-    setIsLoading(true);
-
-    axios
-      .post("/api/register", data)
-      .then(() => {
+    validators: {
+      onSubmit: registerSchema,
+    },
+    onSubmit: async ({ value }) => {
+      try {
+        await axios.post("/api/register", value);
         toast.success("User has been registered!");
         router.push("/login");
-      })
-      .catch((err: AxiosError) => toast.error(err.response?.data as string))
-      .finally(() => setIsLoading(false));
-  };
+      } catch (err) {
+        const axiosErr = err as AxiosError<string>;
+        toast.error(axiosErr.response?.data || "Something went wrong.");
+      }
+    },
+  });
 
   return (
     <div className="flex justify-center items-center min-h-screen">
@@ -68,97 +46,126 @@ export default function Register() {
           <CardDescription>Register Your Account</CardDescription>
         </CardHeader>
         <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              <FormField
-                control={form.control}
-                name="username"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-black">Username</FormLabel>
-                    <FormControl>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void form.handleSubmit();
+            }}
+            className="space-y-8"
+          >
+            <FieldGroup>
+              <form.Field name="username">
+                {(field) => {
+                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                  return (
+                    <Field data-invalid={isInvalid}>
+                      <FieldLabel htmlFor={field.name} className="text-black">
+                        Username
+                      </FieldLabel>
                       <Input
+                        id={field.name}
+                        name={field.name}
                         autoComplete="off"
                         placeholder="Enter your username"
-                        {...field}
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        aria-invalid={isInvalid}
                       />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-black">Email</FormLabel>
-                    <FormControl>
+                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    </Field>
+                  );
+                }}
+              </form.Field>
+              <form.Field name="email">
+                {(field) => {
+                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                  return (
+                    <Field data-invalid={isInvalid}>
+                      <FieldLabel htmlFor={field.name} className="text-black">
+                        Email
+                      </FieldLabel>
                       <Input
+                        id={field.name}
+                        name={field.name}
                         autoComplete="off"
                         placeholder="Enter your email"
-                        {...field}
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        aria-invalid={isInvalid}
                       />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-black">Passsword</FormLabel>
-                    <FormControl>
+                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    </Field>
+                  );
+                }}
+              </form.Field>
+              <form.Field name="password">
+                {(field) => {
+                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                  return (
+                    <Field data-invalid={isInvalid}>
+                      <FieldLabel htmlFor={field.name} className="text-black">
+                        Password
+                      </FieldLabel>
                       <Input
-                        type="password"
-                        placeholder="Enter your passsword"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="confirmPassword"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-black">
-                      Confirm Password
-                    </FormLabel>
-                    <FormControl>
-                      <Input
+                        id={field.name}
+                        name={field.name}
                         type="password"
                         placeholder="Enter your password"
-                        {...field}
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        aria-invalid={isInvalid}
                       />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <div className="flex justify-between">
-                <Link href={"/login"}>
+                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    </Field>
+                  );
+                }}
+              </form.Field>
+              <form.Field name="confirmPassword">
+                {(field) => {
+                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                  return (
+                    <Field data-invalid={isInvalid}>
+                      <FieldLabel htmlFor={field.name} className="text-black">
+                        Confirm Password
+                      </FieldLabel>
+                      <Input
+                        id={field.name}
+                        name={field.name}
+                        type="password"
+                        placeholder="Enter your password"
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        aria-invalid={isInvalid}
+                      />
+                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                    </Field>
+                  );
+                }}
+              </form.Field>
+            </FieldGroup>
+            <form.Subscribe selector={(state) => state.isSubmitting}>
+              {(isSubmitting) => (
+                <div className="flex justify-between">
                   <Button
-                    variant={"outline"}
-                    disabled={isLoading}
-                    type="button"
+                    variant="outline"
+                    disabled={isSubmitting}
+                    nativeButton={false}
+                    render={<Link href="/login" />}
                   >
                     Login
                   </Button>
-                </Link>
-                <Button disabled={isLoading} type="submit">
-                  {isLoading && (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  )}
-                  Submit
-                </Button>
-              </div>
-            </form>
-          </Form>
+                  <Button disabled={isSubmitting} type="submit">
+                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Submit
+                  </Button>
+                </div>
+              )}
+            </form.Subscribe>
+          </form>
         </CardContent>
       </Card>
     </div>

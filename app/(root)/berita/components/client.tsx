@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { tb_berita } from "@prisma/client";
+import type { TbBerita } from "@/db/schema";
 import { useDebouncedCallback } from "use-debounce";
 
 import { Input } from "@/components/ui/input";
@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/select";
 
 interface Props {
-  data: tb_berita[];
+  data: TbBerita[];
 }
 
 interface SearchProps {
@@ -31,26 +31,20 @@ interface SearchProps {
 
 const keys = ["nama", "penulis", "deskripsi", "konten"];
 
+const jenisItems = {
+  berita: "Berita",
+  artikel: "Artikel",
+} as const;
+
 export default function Client({ data }: Props) {
   const [querySeach, setQuerySearch] = useState("");
   const [jenis, setJenis] = useState("berita");
 
-  const handleChange = useDebouncedCallback((query: string) => {
-    setQuerySearch(query);
-    setCurrentPage(1);
-  }, 300);
-
-  const handleJenis = (jenisQuery: string) => {
-    setJenis(jenisQuery);
-  };
-
   const filteredData = data
     .filter((item) =>
       keys.some((key) =>
-        item[key as keyof SearchProps]
-          .toLowerCase()
-          .includes(querySeach.toLowerCase())
-      )
+        item[key as keyof SearchProps].toLowerCase().includes(querySeach.toLowerCase()),
+      ),
     )
     .filter((item) => item.jenis === jenis);
 
@@ -61,14 +55,26 @@ export default function Client({ data }: Props) {
     handlePreviousPage,
     paginationRange,
     setCurrentPage,
-  } = usePagination<tb_berita>(filteredData, 4, 1);
+  } = usePagination<TbBerita>(filteredData, 4, 1);
+
+  const handleChange = useDebouncedCallback((query: string) => {
+    setQuerySearch(query);
+    setCurrentPage(1);
+  }, 300);
+
+  const handleJenis = (jenisQuery: string | null) => {
+    if (jenisQuery) {
+      setJenis(jenisQuery);
+      setCurrentPage(1);
+    }
+  };
 
   return (
     <>
       <div className="container p-4 flex gap-4">
-        <Select onValueChange={handleJenis} defaultValue={"berita"}>
+        <Select items={jenisItems} value={jenis} onValueChange={handleJenis}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Role" />
+            <SelectValue placeholder="Pilih Jenis" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="berita">Berita</SelectItem>
@@ -94,12 +100,9 @@ export default function Client({ data }: Props) {
                 className="w-full h-[35vh] bg-cover image"
                 width={500}
                 height={500}
-                layout=""
               />
               <div className="p-4">
-                <h2 className="text-xl font-semibold mb-2 text-red-600 cutoffNama">
-                  {item.nama}
-                </h2>
+                <h2 className="text-xl font-semibold mb-2 text-red-600 cutoffNama">{item.nama}</h2>
                 <div className="cutoff">{item.deskripsi}</div>
               </div>
             </div>

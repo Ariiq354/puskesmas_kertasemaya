@@ -1,9 +1,10 @@
 "use client";
 
-import { ColumnDef } from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import type { DataTableFeatures } from "@/components/ui/data-table";
 
 import { CellAction } from "./cell-action";
 
@@ -14,7 +15,7 @@ export type TestimoniColumn = {
   nama: string;
 };
 
-export const columns: ColumnDef<TestimoniColumn>[] = [
+export const columns: ColumnDef<DataTableFeatures, TestimoniColumn>[] = [
   {
     accessorKey: "id_testimoni",
     header: ({ column }) => {

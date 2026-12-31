@@ -7,6 +7,8 @@ import Title from "./components/title";
 import Testimoni from "./components/testimoni";
 import Berita from "./components/berita";
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <>

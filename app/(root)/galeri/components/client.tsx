@@ -1,26 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 
-import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
-
-import { tb_galeri } from "@prisma/client";
+import type { TbGaleri } from "@/db/schema";
 import { Button } from "@/components/ui/button";
 import { usePagination } from "@/hooks/use-pagination";
 import Pagination from "@/components/ui/pagination";
-import page from "../../profil/page";
 import { ViewModal } from "@/components/modal/view-modal";
 
 interface Props {
-  data: tb_galeri[];
+  data: TbGaleri[];
 }
 
 export default function Client({ data }: Props) {
   const [disable, setDisable] = useState(true);
-  const [filtered, setFiltered] = useState(
-    data.filter((item) => item.jenis == "foto")
-  );
+  const [filtered, setFiltered] = useState(data.filter((item) => item.jenis == "foto"));
 
   const [viewOpenImage, setViewOpenImage] = useState(false);
   const [foto, setFoto] = useState("");
@@ -40,12 +35,12 @@ export default function Client({ data }: Props) {
     handlePreviousPage,
     paginationRange,
     setCurrentPage,
-  } = usePagination<tb_galeri>(filtered, 6, 1);
+  } = usePagination<TbGaleri>(filtered, 6, 1);
 
-  const onViewImage = (data: string, title: string, description: string) => {
+  const onViewImage = (imgPath: string, imgTitle: string, description: string) => {
     setViewOpenImage(true);
-    setFoto(data);
-    setTitle(title);
+    setFoto(imgPath);
+    setTitle(imgTitle);
     setDeskripsi(description);
   };
 
@@ -90,10 +85,10 @@ export default function Client({ data }: Props) {
             />
           ) : (
             <div key={item.id_galeri} className="flex flex-col gap-2 w-80">
-              <iframe src={item.path} allowFullScreen={true}></iframe>
+              <iframe title={item.nama} src={item.path} allowFullScreen={true}></iframe>
               <div className="cutoffNama">{item.nama}</div>
             </div>
-          )
+          ),
         )}
       </div>
       <div className="flex justify-center w-full mb-4">

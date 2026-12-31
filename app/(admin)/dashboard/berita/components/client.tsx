@@ -19,9 +19,7 @@ export const Client: React.FC<BeritaClientProps> = ({ data }) => {
     <>
       <div className="flex items-center justify-between">
         <Heading title={`News (${data.length})`} description={"Manage News"} />
-        <Button onClick={() => router.push(`/dashboard/berita/new`)}>
-          Add
-        </Button>
+        <Button onClick={() => router.push(`/dashboard/berita/new`)}>Add</Button>
       </div>
       <Separator />
       <DataTable columns={columns} data={data} />

@@ -1,18 +1,18 @@
-import prismadb from "@/lib/prismadb";
+import { eq } from "drizzle-orm";
+
+import { db } from "@/db";
+import { tbTestimoni } from "@/db/schema";
 import { TestimoniForm } from "./components/testimoni-form";
 
-const Dashboard = async ({ params }: { params: { testimoniId: string } }) => {
-  let testimoniId = 0;
+const Dashboard = async ({ params }: { params: Promise<{ testimoniId: string }> }) => {
+  const { testimoniId: testimoniIdParam } = await params;
+  const parsedId = testimoniIdParam !== "new" ? Number.parseInt(testimoniIdParam, 10) : Number.NaN;
 
-  if (params.testimoniId !== "new") {
-    testimoniId = parseInt(params.testimoniId);
-  }
-
-  const testimoni = await prismadb.tb_testimoni.findUnique({
-    where: {
-      id_testimoni: testimoniId,
-    },
-  });
+  const testimoni = Number.isNaN(parsedId)
+    ? null
+    : ((
+        await db.select().from(tbTestimoni).where(eq(tbTestimoni.id_testimoni, parsedId)).limit(1)
+      )[0] ?? null);
 
   return (
     <div className="flex-col">
@@ -22,4 +22,5 @@ const Dashboard = async ({ params }: { params: { testimoniId: string } }) => {
     </div>
   );
 };
+
 export default Dashboard;

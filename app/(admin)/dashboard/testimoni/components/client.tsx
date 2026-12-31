@@ -18,13 +18,8 @@ export const Client: React.FC<TestimoniClientProps> = ({ data }) => {
   return (
     <>
       <div className="flex items-center justify-between">
-        <Heading
-          title={`Testimoni (${data.length})`}
-          description={"Manage Testimoni"}
-        />
-        <Button onClick={() => router.push(`/dashboard/testimoni/new`)}>
-          Add
-        </Button>
+        <Heading title={`Testimoni (${data.length})`} description={"Manage Testimoni"} />
+        <Button onClick={() => router.push(`/dashboard/testimoni/new`)}>Add</Button>
       </div>
       <Separator />
       <DataTable columns={columns} data={data} />

@@ -1,13 +1,7 @@
 import React from "react";
 import Image from "next/image";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface Props {
   src: string;
@@ -17,13 +11,7 @@ interface Props {
   onTap: (data: string) => void;
 }
 
-export default function CustomCard({
-  content,
-  description,
-  src,
-  title,
-  onTap,
-}: Props) {
+export default function CustomCard({ content, description, src, title, onTap }: Props) {
   return (
     <Card className="w-80">
       <CardHeader className="flex flex-col gap-4">
@@ -37,9 +25,7 @@ export default function CustomCard({
         ></Image>
         <div className="flex flex-col gap-2">
           <CardTitle className="text-red-600 text-center">{title}</CardTitle>
-          <CardDescription className="text-center">
-            {description}
-          </CardDescription>
+          <CardDescription className="text-center">{description}</CardDescription>
         </div>
       </CardHeader>
       <CardContent className="text-center font-bold">{content}</CardContent>

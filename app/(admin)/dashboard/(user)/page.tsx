@@ -1,21 +1,18 @@
-import prismadb from "@/lib/prismadb";
+import { db } from "@/db";
+import { tbUser } from "@/db/schema";
 import { Client } from "./components/client";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/options";
 
 export const revalidate = 0;
 
 export default async function Dashboard() {
-  const data = await prismadb.tb_user.findMany({
-    select: {
-      id_user: true,
-      role: true,
-      username: true,
-      email: true,
-    },
-  });
-  const session = await getServerSession(authOptions);
-  console.log(session);
+  const data = await db
+    .select({
+      id_user: tbUser.id_user,
+      role: tbUser.role,
+      username: tbUser.username,
+      email: tbUser.email,
+    })
+    .from(tbUser);
 
   return (
     <div className="flex-col">

@@ -1,14 +1,13 @@
-import prismadb from "@/lib/prismadb";
+import { eq } from "drizzle-orm";
+
+import { db } from "@/db";
+import { tbGaleri } from "@/db/schema";
 import { Client } from "./components/client";
 
 export const revalidate = 0;
 
 export default async function Dashboard() {
-  const data = await prismadb.tb_galeri.findMany({
-    where: {
-      jenis: "video",
-    },
-  });
+  const data = await db.select().from(tbGaleri).where(eq(tbGaleri.jenis, "video"));
 
   return (
     <div className="flex-col">

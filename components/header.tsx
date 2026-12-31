@@ -27,12 +27,7 @@ export default function Header() {
             target="_blank"
             aria-label="facebook link"
           >
-            <Image
-              src="/facebook.webp"
-              width={20}
-              height={20}
-              alt="Facebook Icon"
-            />
+            <Image src="/facebook.webp" width={20} height={20} alt="Facebook Icon" />
           </Link>
           <Link
             href="https://www.instagram.com/puskesmas_kertasemaya/"
@@ -40,12 +35,7 @@ export default function Header() {
             target="_blank"
             aria-label="isntagram link"
           >
-            <Image
-              src="/instagram.webp"
-              width={20}
-              height={20}
-              alt="Instagram Icon"
-            />
+            <Image src="/instagram.webp" width={20} height={20} alt="Instagram Icon" />
           </Link>
           <Link
             href="https://www.youtube.com/@KertasemayaPuskesmas"
@@ -53,12 +43,7 @@ export default function Header() {
             target="_blank"
             aria-label="youtube link"
           >
-            <Image
-              src="/youtube.webp"
-              width={25}
-              height={20}
-              alt="Youtube Icon"
-            />
+            <Image src="/youtube.webp" width={25} height={20} alt="Youtube Icon" />
           </Link>
           <Link
             href="https://www.tiktok.com/@puskesmas.kertasemaya"

@@ -26,10 +26,7 @@ export default function Navbar() {
         </div>
       </Link>
       <Navlink
-        classname={cn(
-          buttonVariants({ variant: "ghost" }),
-          "hover:bg-red-900 hover:text-white"
-        )}
+        classname={cn(buttonVariants({ variant: "ghost" }), "hover:bg-red-900 hover:text-white")}
       />
     </div>
   );

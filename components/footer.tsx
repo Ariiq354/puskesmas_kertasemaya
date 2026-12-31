@@ -10,22 +10,17 @@ export default function Footer() {
       <div className="bg-red-900 text-white pt-20 pb-10">
         <div className="container flex flex-wrap md:justify-center justify-start p-4 gap-4">
           <div className="w-[48rem] ">
-            <p className="text-white mb-4 font-bold text-3xl">
-              UPTD Puskesmas Kertasemaya
-            </p>
+            <p className="text-white mb-4 font-bold text-3xl">UPTD Puskesmas Kertasemaya</p>
             <div className="d-flex flex-column justify-content-start text-justify">
               <p>
-                Portal <b>UPTD Puskesmas Kertasemaya</b> adalah suatu laporan
-                puskesmas berbasis website yang dapat mempermudah masyarakat
-                dalam mengenal dan mencaritahu berbagai hal, contohnya:
-                Pelayanan, Jadwal, Berita, dll.
+                Portal <b>UPTD Puskesmas Kertasemaya</b> adalah suatu laporan puskesmas berbasis
+                website yang dapat mempermudah masyarakat dalam mengenal dan mencaritahu berbagai
+                hal, contohnya: Pelayanan, Jadwal, Berita, dll.
               </p>
             </div>
           </div>
           <div className="w-[18rem] ">
-            <p className="text-white mb-4 text-3xl font-bold">
-              Informasi Kontak
-            </p>
+            <p className="text-white mb-4 text-3xl font-bold">Informasi Kontak</p>
             <p className="flex items-center gap-2">
               <FaLocationDot />
               Jl. By Pass Tulungagung

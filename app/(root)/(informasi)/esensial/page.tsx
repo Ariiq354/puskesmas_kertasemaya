@@ -17,14 +17,10 @@ export default function Esensial() {
 
   return (
     <>
-      <ViewModal
-        title="Photo Viewer"
-        isOpen={viewOpen}
-        onClose={() => setViewOpen(false)}
-      >
+      <ViewModal title="Photo Viewer" isOpen={viewOpen} onClose={() => setViewOpen(false)}>
         <Image src={foto} alt="foto" width={500} height={500} />
       </ViewModal>
-      <div className="bg-red-100 bg-opacity-60">
+      <div className="bg-red-100/60">
         <Banner title="Pelayanan UKM Esensial" />
 
         <div className="w-full flex justify-center ">

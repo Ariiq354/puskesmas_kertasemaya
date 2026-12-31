@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useIsMounted } from "@/hooks/use-is-mounted";
 
 import { Modal } from "@/components/ui/modal";
 
@@ -19,11 +19,7 @@ export const ViewModal: React.FC<ViewModalProps> = ({
   children,
   description,
 }) => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useIsMounted();
 
   if (!isMounted) {
     return null;
@@ -36,9 +32,7 @@ export const ViewModal: React.FC<ViewModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
     >
-      <div className="pt-6 space-x-2 flex items-center justify-center w-full">
-        {children}
-      </div>
+      <div className="pt-6 space-x-2 flex items-center justify-center w-full">{children}</div>
     </Modal>
   );
 };

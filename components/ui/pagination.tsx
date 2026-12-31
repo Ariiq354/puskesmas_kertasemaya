@@ -48,7 +48,7 @@ export default function Pagination({
           <div className={className} key={id}>
             {item}
           </div>
-        )
+        ),
       )}
       <Button
         variant={"ghost"}

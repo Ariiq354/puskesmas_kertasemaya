@@ -1,16 +1,13 @@
-import prismadb from "@/lib/prismadb";
+import { desc } from "drizzle-orm";
 import Image from "next/image";
 import Link from "next/link";
 
-export const revalidate = 0;
+import { db } from "@/db";
+import { tbBerita } from "@/db/schema";
 
 export default async function Berita() {
-  const data = await prismadb.tb_berita.findMany({
-    orderBy: {
-      created_at: "desc",
-    },
-    take: 4,
-  });
+  const data = await db.select().from(tbBerita).orderBy(desc(tbBerita.created_at)).limit(4);
+
   return (
     <div className="container md:grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-10 my-10">
       {data.map((item) => (
@@ -25,12 +22,9 @@ export default async function Berita() {
               className="w-full h-[35vh] bg-cover image"
               width={500}
               height={500}
-              layout=""
             />
             <div className="p-4">
-              <h2 className="text-xl font-semibold mb-2 text-red-600 cutoffNama">
-                {item.nama}
-              </h2>
+              <h2 className="text-xl font-semibold mb-2 text-red-600 cutoffNama">{item.nama}</h2>
               <div className="cutoff">{item.deskripsi}</div>
             </div>
           </div>

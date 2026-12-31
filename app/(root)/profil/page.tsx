@@ -22,49 +22,38 @@ export default async function page() {
         <div className="container mx-auto px-4 lg:px-8">
           <div className="lg:flex lg:items-center ">
             <div className="lg:w-1/2 lg:pl-12 mt-6 lg:mt-0 ">
-              <p className="text-red-900 text-4xl font-semibold leading-tight">
-                Visi
-              </p>
+              <p className="text-red-900 text-4xl font-semibold leading-tight">Visi</p>
               <p className="text-red-800 text-base md:text-md lg:text-xl mt-4">
-                &quot;Terwujudnya Indramayu BERMARTABAT (Bersih, Religius, Maju,
-                Adil, Makmur dan Hebat)&quot;
+                &quot;Terwujudnya Indramayu BERMARTABAT (Bersih, Religius, Maju, Adil, Makmur dan
+                Hebat)&quot;
               </p>
             </div>
             <div className="lg:w-1/2 lg:pl-12 mt-12 lg:mt-0">
-              <h1 className="text-red-900 text-4xl font-semibold leading-tight">
-                Misi
-              </h1>
-              <p className="font-bold text-left text-red-900 mt-4">
-                Sapta Nata Mulia Jaya:
-              </p>
+              <h1 className="text-red-900 text-4xl font-semibold leading-tight">Misi</h1>
+              <p className="font-bold text-left text-red-900 mt-4">Sapta Nata Mulia Jaya:</p>
               <ul className="text-red-800 text-base md:text-md lg:text-md list-inside table list-decimal">
                 <li className="table-row w-fit">
-                  <p className="table-cell pr-4">MISI PERTAMA</p>: Perwujudan
-                  Reformasi Birokrasi
+                  <p className="table-cell pr-4">MISI PERTAMA</p>: Perwujudan Reformasi Birokrasi
                 </li>
                 <li className="table-row">
-                  <p className="table-cell pr-4">MISI KEDUA</p>: Fasilitasi
-                  Kehidupan Beragama dan Bermasyarakat
+                  <p className="table-cell pr-4">MISI KEDUA</p>: Fasilitasi Kehidupan Beragama dan
+                  Bermasyarakat
                 </li>
                 <li className="table-row">
-                  <p className="table-cell pr-4">MISI KETIGA</p>: Peningkatan
-                  Kesejahtraan
+                  <p className="table-cell pr-4">MISI KETIGA</p>: Peningkatan Kesejahtraan
                 </li>
                 <li className="table-row">
-                  <p className="table-cell pr-4">MISI KEEMPAT</p>:
-                  Penanggulangan Kemiskinan
+                  <p className="table-cell pr-4">MISI KEEMPAT</p>: Penanggulangan Kemiskinan
                 </li>
                 <li className="table-row">
-                  <p className="table-cell pr-4">MISI KELIMA</p>: Peningkatan
-                  Daya Saing SDM
+                  <p className="table-cell pr-4">MISI KELIMA</p>: Peningkatan Daya Saing SDM
                 </li>
                 <li className="table-row">
-                  <p className="table-cell pr-4">MISI KEENAM</p>: Peningkatan
-                  Infrastruktur
+                  <p className="table-cell pr-4">MISI KEENAM</p>: Peningkatan Infrastruktur
                 </li>
                 <li className="table-row">
-                  <p className="table-cell pr-4">MISI KETUJUH</p>: Peningkatan
-                  Ekonomi dan Daya Saing Daerah
+                  <p className="table-cell pr-4">MISI KETUJUH</p>: Peningkatan Ekonomi dan Daya
+                  Saing Daerah
                 </li>
               </ul>
             </div>
@@ -86,15 +75,11 @@ export default async function page() {
             </p>
             <ol className="list-decimal pl-6 mt-4">
               <li className="mb-2">
-                Kerja Keras: Menjalankan tugas sesuai dengan waktu layanan yang
-                ditentukan.
+                Kerja Keras: Menjalankan tugas sesuai dengan waktu layanan yang ditentukan.
               </li>
+              <li className="mb-2">Kerja Cerdas: Menjalankan tugas sesuai dengan kompetensinya.</li>
               <li className="mb-2">
-                Kerja Cerdas: Menjalankan tugas sesuai dengan kompetensinya.
-              </li>
-              <li className="mb-2">
-                Kerja Tuntas: Menjalankan tugas sesuai dengan target yang telah
-                ditentukan.
+                Kerja Tuntas: Menjalankan tugas sesuai dengan target yang telah ditentukan.
               </li>
             </ol>
           </div>
@@ -109,16 +94,12 @@ export default async function page() {
           </div>
           <div className="card-body p-4">
             <ol className="list-decimal pl-6 mt-2">
+              <li className="mb-2">Meningkatkan kualitas SDM Petugas Puskesmas.</li>
               <li className="mb-2">
-                Meningkatkan kualitas SDM Petugas Puskesmas.
+                Memberikan pelayanan Prima kepada seluruh masyarakat tanpa membedakan status sosial.
               </li>
               <li className="mb-2">
-                Memberikan pelayanan Prima kepada seluruh masyarakat tanpa
-                membedakan status sosial.
-              </li>
-              <li className="mb-2">
-                Meningkatkan kemandirian masyarakat untuk berprilaku hidup
-                bersih dan sehat.
+                Meningkatkan kemandirian masyarakat untuk berprilaku hidup bersih dan sehat.
               </li>
             </ol>
           </div>

@@ -1,18 +1,17 @@
-import prismadb from "@/lib/prismadb";
+import { eq } from "drizzle-orm";
+
+import { db } from "@/db";
+import { tbGaleri } from "@/db/schema";
 import { FotoForm } from "./components/foto-form";
 
-const Dashboard = async ({ params }: { params: { fotoId: string } }) => {
-  let fotoId = 0;
+const Dashboard = async ({ params }: { params: Promise<{ fotoId: string }> }) => {
+  const { fotoId: fotoIdParam } = await params;
+  const parsedId = fotoIdParam !== "new" ? Number.parseInt(fotoIdParam, 10) : Number.NaN;
 
-  if (params.fotoId !== "new") {
-    fotoId = parseInt(params.fotoId);
-  }
-
-  const foto = await prismadb.tb_galeri.findUnique({
-    where: {
-      id_galeri: fotoId,
-    },
-  });
+  const foto = Number.isNaN(parsedId)
+    ? null
+    : ((await db.select().from(tbGaleri).where(eq(tbGaleri.id_galeri, parsedId)).limit(1))[0] ??
+      null);
 
   return (
     <div className="flex-col">
@@ -22,4 +21,5 @@ const Dashboard = async ({ params }: { params: { fotoId: string } }) => {
     </div>
   );
 };
+
 export default Dashboard;

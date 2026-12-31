@@ -18,10 +18,7 @@ export const Client: React.FC<VideoClientProps> = ({ data }) => {
   return (
     <>
       <div className="flex items-center justify-between">
-        <Heading
-          title={`Video (${data.length})`}
-          description={"Manage Video"}
-        />
+        <Heading title={`Video (${data.length})`} description={"Manage Video"} />
         <Button onClick={() => router.push(`/dashboard/video/new`)}>Add</Button>
       </div>
       <Separator />

@@ -2,40 +2,29 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
 import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import type { TbGaleri } from "@/db/schema";
+import { useForm } from "@tanstack/react-form";
 import axios from "axios";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { Loader2, Trash } from "lucide-react";
 
 import { Heading } from "@/components/ui/heading";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { AlertModal } from "@/components/modal/alert-modal";
 import VideoUpload from "@/components/ui/video-upload";
-import { tb_galeri } from "@prisma/client";
 
 const formSchema = z.object({
-  path: z.string().min(1),
-  nama: z.string().min(1),
-  konten: z.string().min(1),
+  path: z.string().min(1, "Link is required"),
+  nama: z.string().min(1, "Name is required"),
+  konten: z.string().min(1, "Deskripsi is required"),
 });
 
-type VideoFormValue = z.infer<typeof formSchema>;
-
 interface VideoFormProps {
-  initialData: tb_galeri | null;
+  initialData: TbGaleri | null;
 }
 
 export const VideoForm: React.FC<VideoFormProps> = ({ initialData }) => {
@@ -49,46 +38,47 @@ export const VideoForm: React.FC<VideoFormProps> = ({ initialData }) => {
   const toastMessage = initialData ? "Video updated." : "Video created.";
   const action = initialData ? "Save changes" : "Create";
 
-  const form = useForm<VideoFormValue>({
-    resolver: zodResolver(formSchema),
-    defaultValues: initialData || {
-      path: "",
-      nama: "",
-      konten: "",
+  const form = useForm({
+    defaultValues: {
+      path: initialData?.path ?? "",
+      nama: initialData?.nama ?? "",
+      konten: initialData?.konten ?? "",
+    },
+    validators: {
+      onSubmit: formSchema,
+    },
+    onSubmit: async ({ value }) => {
+      try {
+        setLoading(true);
+        if (initialData) {
+          await axios.patch("/api/galeri", {
+            ...value,
+            id_galeri: initialData.id_galeri,
+          });
+        } else {
+          await axios.post("/api/galeri", { ...value, jenis: "video" });
+        }
+        router.refresh();
+        router.push("/dashboard/video");
+        toast.success(toastMessage);
+      } catch {
+        toast.error("Something went wrong.");
+      } finally {
+        setLoading(false);
+      }
     },
   });
-
-  const onSubmit = async (data: VideoFormValue) => {
-    try {
-      setLoading(true);
-      if (initialData) {
-        await axios.patch(`/api/galeri`, {
-          ...data,
-          id_galeri: initialData.id_galeri,
-        });
-      } else {
-        await axios.post(`/api/galeri`, { ...data, jenis: "video" });
-      }
-      router.refresh();
-      router.push(`/dashboard/video`);
-      toast.success(toastMessage);
-    } catch (error: any) {
-      toast.error("Something went wrong.");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const onDelete = async () => {
     try {
       setLoading(true);
-      await axios.delete(`/api/galeri`, {
+      await axios.delete("/api/galeri", {
         data: { id_galeri: initialData?.id_galeri },
       });
       router.refresh();
-      router.push(`/dashboard/video`);
-      toast.success("Photo deleted.");
-    } catch (error: any) {
+      router.push("/dashboard/video");
+      toast.success("Video deleted.");
+    } catch {
       toast.error("Something went wrong");
     } finally {
       setLoading(false);
@@ -107,69 +97,89 @@ export const VideoForm: React.FC<VideoFormProps> = ({ initialData }) => {
       <div className="flex items-center justify-between">
         <Heading title={title} description={description} />
         {initialData && (
-          <Button
-            disabled={loading}
-            variant="destructive"
-            size="sm"
-            onClick={() => setOpen(true)}
-          >
+          <Button disabled={loading} variant="destructive" size="sm" onClick={() => setOpen(true)}>
             <Trash className="h-4 w-4" />
           </Button>
         )}
       </div>
       <Separator />
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          <FormField
-            control={form.control}
-            name="path"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-black">Link</FormLabel>
-                <FormControl>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void form.handleSubmit();
+        }}
+        className="space-y-8"
+      >
+        <FieldGroup>
+          <form.Field name="path">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name} className="text-black">
+                    Link
+                  </FieldLabel>
                   <VideoUpload
-                    value={field.value ? field.value : ""}
-                    onChange={(url) => field.onChange(url)}
-                  ></VideoUpload>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="nama"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-black">Name</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter photo name" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="konten"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-black">Deskripsi</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter photo description" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <div className="">
-            <Button disabled={loading} type="submit">
-              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {action}
-            </Button>
-          </div>
-        </form>
-      </Form>
+                    value={field.state.value}
+                    onChange={(url) => field.handleChange(url)}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              );
+            }}
+          </form.Field>
+          <form.Field name="nama">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name} className="text-black">
+                    Name
+                  </FieldLabel>
+                  <Input
+                    id={field.name}
+                    name={field.name}
+                    placeholder="Enter video name"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={isInvalid}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              );
+            }}
+          </form.Field>
+          <form.Field name="konten">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name} className="text-black">
+                    Deskripsi
+                  </FieldLabel>
+                  <Input
+                    id={field.name}
+                    name={field.name}
+                    placeholder="Enter video description"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={isInvalid}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              );
+            }}
+          </form.Field>
+        </FieldGroup>
+        <div>
+          <Button disabled={loading} type="submit">
+            {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {action}
+          </Button>
+        </div>
+      </form>
     </>
   );
 };

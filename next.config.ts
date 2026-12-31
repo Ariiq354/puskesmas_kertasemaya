@@ -1,6 +1,6 @@
-const million = require("million/compiler");
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
@@ -13,4 +13,4 @@ const nextConfig = {
   },
 };
 
-module.exports = million.next(nextConfig, { auto: { rsc: true } });
+export default nextConfig;

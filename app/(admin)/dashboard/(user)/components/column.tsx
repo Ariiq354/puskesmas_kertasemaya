@@ -1,9 +1,10 @@
 "use client";
 
-import { ColumnDef } from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import type { DataTableFeatures } from "@/components/ui/data-table";
 
 import { CellAction } from "./cell-action";
 
@@ -14,7 +15,7 @@ export type UserColumn = {
   role: string;
 };
 
-export const columns: ColumnDef<UserColumn>[] = [
+export const columns: ColumnDef<DataTableFeatures, UserColumn>[] = [
   {
     accessorKey: "id_user",
     header: ({ column }) => {
@@ -71,11 +72,10 @@ export const columns: ColumnDef<UserColumn>[] = [
       );
     },
     cell: ({ cell }) => {
-      if (cell.getValue() == 1) {
+      if (String(cell.getValue()) === "1") {
         return <p>Admin</p>;
-      } else {
-        return <p>User</p>;
       }
+      return <p>User</p>;
     },
   },
   {

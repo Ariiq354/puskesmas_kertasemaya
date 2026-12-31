@@ -1,27 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { Copy, Edit, MoreHorizontal, Trash, View } from "lucide-react";
+import { toast } from "sonner";
+import axios from "axios";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Copy, Edit, MoreHorizontal, Trash, View } from "lucide-react";
 import { AlertModal } from "@/components/modal/alert-modal";
-import { FotoColumn } from "./column";
-import toast from "react-hot-toast";
-import axios from "axios";
 import { ViewModal } from "@/components/modal/view-modal";
-import Image from "next/image";
+import type { FotoColumn } from "./column";
 
 interface FotoColumnProps {
   data: FotoColumn;
+}
+
+function onCopy(id: number) {
+  navigator.clipboard.writeText(id.toString());
+  toast.success("Foto ID copied to clipboard.");
 }
 
 export const CellAction: React.FC<FotoColumnProps> = ({ data }) => {
@@ -35,12 +41,12 @@ export const CellAction: React.FC<FotoColumnProps> = ({ data }) => {
   const onConfirm = async () => {
     try {
       setLoading(true);
-      await axios.delete(`/api/galeri`, {
+      await axios.delete("/api/galeri", {
         data: { id_galeri: data.id_galeri },
       });
       toast.success("Foto deleted.");
       router.refresh();
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong");
     } finally {
       setOpen(false);
@@ -48,14 +54,9 @@ export const CellAction: React.FC<FotoColumnProps> = ({ data }) => {
     }
   };
 
-  const onCopy = (id: number) => {
-    navigator.clipboard.writeText(id.toString());
-    toast.success("Foto ID copied to clipboard.");
-  };
-
-  const onView = (data: string) => {
+  const onView = (url: string) => {
     setViewOpen(true);
-    setFoto(data);
+    setFoto(url);
   };
 
   return (
@@ -66,29 +67,23 @@ export const CellAction: React.FC<FotoColumnProps> = ({ data }) => {
         onConfirm={onConfirm}
         loading={loading}
       />
-      <ViewModal
-        title="Photo Viewer"
-        isOpen={viewOpen}
-        onClose={() => setViewOpen(false)}
-      >
-        <Image src={foto} alt="foto" width={500} height={500} />
+      <ViewModal title="Photo Viewer" isOpen={viewOpen} onClose={() => setViewOpen(false)}>
+        {foto && <Image src={foto} alt="foto" width={500} height={500} />}
       </ViewModal>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="h-8 w-8 p-0">
-            <span className="sr-only">Open menu</span>
-            <MoreHorizontal className="h-4 w-4" />
-          </Button>
+        <DropdownMenuTrigger render={<Button variant="ghost" className="h-8 w-8 p-0" />}>
+          <span className="sr-only">Open menu</span>
+          <MoreHorizontal className="h-4 w-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-          <DropdownMenuItem onClick={() => onCopy(data.id_galeri)}>
-            <Copy className="mr-2 h-4 w-4" /> Copy ID
-          </DropdownMenuItem>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuItem onClick={() => onCopy(data.id_galeri)}>
+              <Copy className="mr-2 h-4 w-4" /> Copy ID
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={() => router.push(`/dashboard/foto/${data.id_galeri}`)}
-          >
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/foto/${data.id_galeri}`)}>
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onView(data.path)}>

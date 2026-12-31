@@ -2,30 +2,21 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
 import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import type { TbBerita } from "@/db/schema";
+import { useForm } from "@tanstack/react-form";
 import axios from "axios";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { Loader2, Trash } from "lucide-react";
 import { Editor } from "@tinymce/tinymce-react";
 
 import { Heading } from "@/components/ui/heading";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { AlertModal } from "@/components/modal/alert-modal";
 import ImageUpload from "@/components/ui/image-upload";
-import { tb_berita } from "@prisma/client";
 import {
   Select,
   SelectContent,
@@ -35,18 +26,21 @@ import {
 } from "@/components/ui/select";
 
 const formSchema = z.object({
-  nama: z.string().min(1),
-  path_image: z.string().min(1),
-  penulis: z.string().min(1),
-  jenis: z.string(),
-  deskripsi: z.string().min(1),
-  konten: z.string().min(1),
+  nama: z.string().min(1, "Name is required"),
+  path_image: z.string().min(1, "Image is required"),
+  penulis: z.string().min(1, "Penulis is required"),
+  jenis: z.string().min(1, "Type is required"),
+  deskripsi: z.string().min(1, "Deskripsi is required"),
+  konten: z.string().min(1, "Konten is required"),
 });
 
-type BeritaFormValue = z.infer<typeof formSchema>;
+const jenisItems = {
+  berita: "Berita",
+  artikel: "Artikel",
+} as const;
 
 interface BeritaFormProps {
-  initialData: tb_berita | null;
+  initialData: TbBerita | null;
 }
 
 export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
@@ -60,49 +54,50 @@ export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
   const toastMessage = initialData ? "News updated." : "News created.";
   const action = initialData ? "Save changes" : "Create";
 
-  const form = useForm<BeritaFormValue>({
-    resolver: zodResolver(formSchema),
-    defaultValues: initialData || {
-      nama: "",
-      path_image: "",
-      penulis: "",
-      deskripsi: "",
-      jenis: "berita",
-      konten: "",
+  const form = useForm({
+    defaultValues: {
+      nama: initialData?.nama ?? "",
+      path_image: initialData?.path_image ?? "",
+      penulis: initialData?.penulis ?? "",
+      deskripsi: initialData?.deskripsi ?? "",
+      jenis: initialData?.jenis ?? "berita",
+      konten: initialData?.konten ?? "",
+    },
+    validators: {
+      onSubmit: formSchema,
+    },
+    onSubmit: async ({ value }) => {
+      try {
+        setLoading(true);
+        if (initialData) {
+          await axios.patch("/api/berita", {
+            ...value,
+            id_berita: initialData.id_berita,
+          });
+        } else {
+          await axios.post("/api/berita", value);
+        }
+        router.refresh();
+        router.push("/dashboard/berita");
+        toast.success(toastMessage);
+      } catch {
+        toast.error("Something went wrong.");
+      } finally {
+        setLoading(false);
+      }
     },
   });
-
-  const onSubmit = async (data: BeritaFormValue) => {
-    try {
-      setLoading(true);
-      if (initialData) {
-        await axios.patch(`/api/berita`, {
-          ...data,
-          id_berita: initialData.id_berita,
-        });
-      } else {
-        await axios.post(`/api/berita`, data);
-      }
-      router.refresh();
-      router.push(`/dashboard/berita`);
-      toast.success(toastMessage);
-    } catch (error: any) {
-      toast.error("Something went wrong.");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const onDelete = async () => {
     try {
       setLoading(true);
-      await axios.delete(`/api/berita`, {
+      await axios.delete("/api/berita", {
         data: { id_berita: initialData?.id_berita },
       });
       router.refresh();
-      router.push(`/dashboard/berita`);
-      toast.success("Photo deleted.");
-    } catch (error: any) {
+      router.push("/dashboard/berita");
+      toast.success("News deleted.");
+    } catch {
       toast.error("Something went wrong");
     } finally {
       setLoading(false);
@@ -121,112 +116,148 @@ export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
       <div className="flex items-center justify-between">
         <Heading title={title} description={description} />
         {initialData && (
-          <Button
-            disabled={loading}
-            variant="destructive"
-            size="sm"
-            onClick={() => setOpen(true)}
-          >
+          <Button disabled={loading} variant="destructive" size="sm" onClick={() => setOpen(true)}>
             <Trash className="h-4 w-4" />
           </Button>
         )}
       </div>
       <Separator />
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          <FormField
-            control={form.control}
-            name="path_image"
-            render={({ field }) => (
-              <FormItem>
-                <FormControl>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void form.handleSubmit();
+        }}
+        className="space-y-8"
+      >
+        <FieldGroup>
+          <form.Field name="path_image">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              return (
+                <Field data-invalid={isInvalid}>
                   <ImageUpload
-                    value={field.value ? [field.value] : []}
+                    value={field.state.value ? [field.state.value] : []}
                     disabled={loading}
-                    onChange={(url) => field.onChange(url)}
-                    onRemove={() => field.onChange("")}
-                  ></ImageUpload>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="nama"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-black">Name</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter news name" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="deskripsi"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-black">Deskripsi</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter description" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="penulis"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-black">Penulis</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter penulis" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="jenis"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-black">Type</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
-                  <FormControl>
-                    <SelectTrigger className="w-[180px]">
+                    onChange={(url) => field.handleChange(url)}
+                    onRemove={() => field.handleChange("")}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              );
+            }}
+          </form.Field>
+          <form.Field name="nama">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name} className="text-black">
+                    Name
+                  </FieldLabel>
+                  <Input
+                    id={field.name}
+                    name={field.name}
+                    placeholder="Enter news name"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={isInvalid}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              );
+            }}
+          </form.Field>
+          <form.Field name="deskripsi">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name} className="text-black">
+                    Deskripsi
+                  </FieldLabel>
+                  <Input
+                    id={field.name}
+                    name={field.name}
+                    placeholder="Enter description"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={isInvalid}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              );
+            }}
+          </form.Field>
+          <form.Field name="penulis">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name} className="text-black">
+                    Penulis
+                  </FieldLabel>
+                  <Input
+                    id={field.name}
+                    name={field.name}
+                    placeholder="Enter penulis"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={isInvalid}
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              );
+            }}
+          </form.Field>
+          <form.Field name="jenis">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name} className="text-black">
+                    Type
+                  </FieldLabel>
+                  <Select
+                    items={jenisItems}
+                    value={field.state.value}
+                    onValueChange={(val) => {
+                      if (val) field.handleChange(val);
+                    }}
+                  >
+                    <SelectTrigger id={field.name} className="w-[180px]" aria-invalid={isInvalid}>
                       <SelectValue placeholder="Jenis" />
                     </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value="berita">Berita</SelectItem>
-                    <SelectItem value="artikel">Artikel</SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="konten"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-black">Konten</FormLabel>
-                <FormControl>
+                    <SelectContent>
+                      <SelectItem value="berita">Berita</SelectItem>
+                      <SelectItem value="artikel">Artikel</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              );
+            }}
+          </form.Field>
+          <form.Field name="konten">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name} className="text-black">
+                    Konten
+                  </FieldLabel>
                   <Editor
-                    value={field.value}
+                    id={field.name}
+                    value={field.state.value}
                     onEditorChange={(content) => {
-                      field.onChange(content);
+                      field.handleChange(content);
                     }}
-                    apiKey="my1z8ahpmzkf3awiu3fo8o0f5ii9i4p1nrwsnidxa5c102xk"
+                    apiKey={
+                      process.env.NEXT_PUBLIC_TINYMCE_API_KEY ??
+                      "my1z8ahpmzkf3awiu3fo8o0f5ii9i4p1nrwsnidxa5c102xk"
+                    }
                     init={{
                       menubar: false,
                       plugins: [
@@ -245,7 +276,6 @@ export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
                         "insertdatetime",
                         "media",
                         "table",
-                        "code",
                         "help",
                         "wordcount",
                       ],
@@ -256,19 +286,19 @@ export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
                         "removeformat | help",
                     }}
                   />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <div className="">
-            <Button disabled={loading} type="submit">
-              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {action}
-            </Button>
-          </div>
-        </form>
-      </Form>
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              );
+            }}
+          </form.Field>
+        </FieldGroup>
+        <div>
+          <Button disabled={loading} type="submit">
+            {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {action}
+          </Button>
+        </div>
+      </form>
     </>
   );
 };

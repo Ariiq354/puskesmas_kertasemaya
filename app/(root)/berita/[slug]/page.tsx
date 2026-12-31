@@ -1,18 +1,23 @@
-import prisma from "@/lib/prismadb";
+import { eq } from "drizzle-orm";
 import Image from "next/image";
 
-export default async function Page({ params }: { params: { slug: string } }) {
-  const data = await prisma.tb_berita.findMany({
-    where: { id_berita: parseInt(params.slug) },
-  });
+import { db } from "@/db";
+import { tbBerita } from "@/db/schema";
 
-  function formatDateToDDMMYYYY(dateString: string | number | Date) {
-    const date = new Date(dateString);
-    const day = String(date.getDate()).padStart(2, "0");
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const year = date.getFullYear();
-    return `${day}/${month}/${year}`;
-  }
+function formatDateToDDMMYYYY(dateString: string | number | Date) {
+  const date = new Date(dateString);
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
+  return `${day}/${month}/${year}`;
+}
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const parsedId = Number.parseInt(slug, 10);
+  const data = Number.isNaN(parsedId)
+    ? []
+    : await db.select().from(tbBerita).where(eq(tbBerita.id_berita, parsedId));
 
   return (
     <div>
@@ -20,9 +25,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
         <div key={item.id_berita} className="container">
           <div className="overflow-hidden lg:px-40 py-10">
             {/* Title */}
-            <h2 className="text-3xl lg:text-5xl text-start font-semibold py-4">
-              {item.nama}
-            </h2>
+            <h2 className="text-3xl lg:text-5xl text-start font-semibold py-4">{item.nama}</h2>
 
             {/* Author and Date */}
             <div className="text-gray-600 text-sm py-4">
@@ -43,7 +46,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
               <div
                 className="whitespace-pre-wrap"
                 dangerouslySetInnerHTML={{ __html: item.konten }}
-              ></div>
+              />
             </div>
           </div>
         </div>

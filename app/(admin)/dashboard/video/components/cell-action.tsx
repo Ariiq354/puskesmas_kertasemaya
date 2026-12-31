@@ -1,27 +1,44 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-
-import toast from "react-hot-toast";
+import { Copy, Edit, Link, MoreHorizontal, Trash, View } from "lucide-react";
+import { toast } from "sonner";
 import axios from "axios";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Copy, Edit, Link, MoreHorizontal, Trash, View } from "lucide-react";
 import { AlertModal } from "@/components/modal/alert-modal";
-import { VideoColumn } from "./column";
 import { ViewModal } from "@/components/modal/view-modal";
+import type { VideoColumn } from "./column";
 
 interface VideoColumnProps {
   data: VideoColumn;
+}
+
+function onCopy(id: number) {
+  navigator.clipboard.writeText(id.toString());
+  toast.success("Video ID copied to clipboard.");
+}
+
+function onLinkCopy(embedUrl: string) {
+  const regex = /(?:https?:\/\/)?(?:www\.)?youtube\.com\/embed\/([A-Za-z0-9_-]{11})/;
+  const match = embedUrl.match(regex);
+  if (!match?.[1]) {
+    toast.error("Invalid YouTube link.");
+    return;
+  }
+  const normalLink = `https://www.youtube.com/watch?v=${match[1]}`;
+  navigator.clipboard.writeText(normalLink);
+  toast.success("Video Link copied to clipboard.");
 }
 
 export const CellAction: React.FC<VideoColumnProps> = ({ data }) => {
@@ -35,12 +52,12 @@ export const CellAction: React.FC<VideoColumnProps> = ({ data }) => {
   const onConfirm = async () => {
     try {
       setLoading(true);
-      await axios.delete(`/api/galeri`, {
+      await axios.delete("/api/galeri", {
         data: { id_galeri: data.id_galeri },
       });
       toast.success("Video deleted.");
       router.refresh();
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong");
     } finally {
       setOpen(false);
@@ -48,24 +65,9 @@ export const CellAction: React.FC<VideoColumnProps> = ({ data }) => {
     }
   };
 
-  const onCopy = (id: number) => {
-    navigator.clipboard.writeText(id.toString());
-    toast.success("Video ID copied to clipboard.");
-  };
-
-  const onLinkCopy = (id: string) => {
-    const regex =
-      /(?:https?:\/\/)?(?:www\.)?youtube\.com\/embed\/([A-Za-z0-9_-]{11})/;
-    const match = id.match(regex);
-    const videoId = match![1];
-    const normalLink = `https://www.youtube.com/watch?v=${videoId}`;
-    navigator.clipboard.writeText(normalLink);
-    toast.success("Video Link copied to clipboard.");
-  };
-
-  const onView = (data: string) => {
+  const onView = (url: string) => {
     setViewOpen(true);
-    setVideo(data);
+    setVideo(url);
   };
 
   return (
@@ -76,32 +78,26 @@ export const CellAction: React.FC<VideoColumnProps> = ({ data }) => {
         onConfirm={onConfirm}
         loading={loading}
       />
-      <ViewModal
-        title="Video Viewer"
-        isOpen={viewOpen}
-        onClose={() => setViewOpen(false)}
-      >
-        <iframe src={video} width={450} height={253} />
+      <ViewModal title="Video Viewer" isOpen={viewOpen} onClose={() => setViewOpen(false)}>
+        <iframe title="Video Viewer" src={video} width={450} height={253} />
       </ViewModal>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="h-8 w-8 p-0">
-            <span className="sr-only">Open menu</span>
-            <MoreHorizontal className="h-4 w-4" />
-          </Button>
+        <DropdownMenuTrigger render={<Button variant="ghost" className="h-8 w-8 p-0" />}>
+          <span className="sr-only">Open menu</span>
+          <MoreHorizontal className="h-4 w-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-          <DropdownMenuItem onClick={() => onCopy(data.id_galeri)}>
-            <Copy className="mr-2 h-4 w-4" /> Copy ID
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => onLinkCopy(data.path)}>
-            <Link className="mr-2 h-4 w-4" /> Copy Youtube Link
-          </DropdownMenuItem>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuItem onClick={() => onCopy(data.id_galeri)}>
+              <Copy className="mr-2 h-4 w-4" /> Copy ID
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onLinkCopy(data.path)}>
+              <Link className="mr-2 h-4 w-4" /> Copy Youtube Link
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={() => router.push(`/dashboard/video/${data.id_galeri}`)}
-          >
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/video/${data.id_galeri}`)}>
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onView(data.path)}>

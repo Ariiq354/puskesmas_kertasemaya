@@ -1,20 +1,18 @@
-import prismadb from "@/lib/prismadb";
+import { eq } from "drizzle-orm";
+
+import { db } from "@/db";
+import { tbUser } from "@/db/schema";
 import { UserForm } from "./components/user-form";
 
 export const revalidate = 0;
 
-const Dashboard = async ({ params }: { params: { userId: string } }) => {
-  let userId = 0;
+const Dashboard = async ({ params }: { params: Promise<{ userId: string }> }) => {
+  const { userId: userIdParam } = await params;
+  const parsedId = userIdParam !== "new" ? Number.parseInt(userIdParam, 10) : Number.NaN;
 
-  if (params.userId !== "new") {
-    userId = parseInt(params.userId);
-  }
-
-  const user = await prismadb.tb_user.findUnique({
-    where: {
-      id_user: userId,
-    },
-  });
+  const user = Number.isNaN(parsedId)
+    ? null
+    : ((await db.select().from(tbUser).where(eq(tbUser.id_user, parsedId)).limit(1))[0] ?? null);
 
   return (
     <div className="flex-col">
@@ -24,4 +22,5 @@ const Dashboard = async ({ params }: { params: { userId: string } }) => {
     </div>
   );
 };
+
 export default Dashboard;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useIsMounted } from "@/hooks/use-is-mounted";
 
 import { Input } from "@/components/ui/input";
 
@@ -10,11 +10,7 @@ interface VideoUploadProps {
 }
 
 const VideoUpload: React.FC<VideoUploadProps> = ({ onChange, value }) => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useIsMounted();
 
   const onUpdate = (link: string) => {
     const regex =
@@ -38,7 +34,7 @@ const VideoUpload: React.FC<VideoUploadProps> = ({ onChange, value }) => {
       <div className="mb-4 flex items-center gap-4">
         {value && (
           <div className="relative rounded-md overflow-hidden">
-            <iframe src={value} width={300} height={169} />
+            <iframe title="Video Preview" src={value} width={300} height={169} />
           </div>
         )}
       </div>

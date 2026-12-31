@@ -1,25 +1,31 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Copy, Edit, MoreHorizontal, Trash } from "lucide-react";
+import { toast } from "sonner";
+import axios from "axios";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Copy, Edit, MoreHorizontal, Trash } from "lucide-react";
 import { AlertModal } from "@/components/modal/alert-modal";
-import { UserColumn } from "./column";
-import toast from "react-hot-toast";
-import axios from "axios";
+import type { UserColumn } from "./column";
 
 interface UserColumnProps {
   data: UserColumn;
+}
+
+function onCopy(id: number) {
+  navigator.clipboard.writeText(id.toString());
+  toast.success("User ID copied to clipboard.");
 }
 
 export const CellAction: React.FC<UserColumnProps> = ({ data }) => {
@@ -31,20 +37,15 @@ export const CellAction: React.FC<UserColumnProps> = ({ data }) => {
   const onConfirm = async () => {
     try {
       setLoading(true);
-      await axios.delete(`/api/user`, { data: { id: data.id_user } });
+      await axios.delete("/api/user", { data: { id: data.id_user } });
       toast.success("User deleted.");
       router.refresh();
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong");
     } finally {
       setOpen(false);
       setLoading(false);
     }
-  };
-
-  const onCopy = (id: number) => {
-    navigator.clipboard.writeText(id.toString());
-    toast.success("User ID copied to clipboard.");
   };
 
   return (
@@ -56,21 +57,19 @@ export const CellAction: React.FC<UserColumnProps> = ({ data }) => {
         loading={loading}
       />
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="h-8 w-8 p-0">
-            <span className="sr-only">Open menu</span>
-            <MoreHorizontal className="h-4 w-4" />
-          </Button>
+        <DropdownMenuTrigger render={<Button variant="ghost" className="h-8 w-8 p-0" />}>
+          <span className="sr-only">Open menu</span>
+          <MoreHorizontal className="h-4 w-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-          <DropdownMenuItem onClick={() => onCopy(data.id_user)}>
-            <Copy className="mr-2 h-4 w-4" /> Copy ID
-          </DropdownMenuItem>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuItem onClick={() => onCopy(data.id_user)}>
+              <Copy className="mr-2 h-4 w-4" /> Copy ID
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={() => router.push(`/dashboard/${data.id_user}`)}
-          >
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/${data.id_user}`)}>
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setOpen(true)}>

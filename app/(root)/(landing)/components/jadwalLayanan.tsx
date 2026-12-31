@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import React from "react";
+import Link from "next/link";
 import { AiFillCheckCircle } from "react-icons/ai";
 
 export default function JadwalLayanan() {
@@ -23,9 +23,7 @@ export default function JadwalLayanan() {
               <div className="flex pb-[1%] gap-2">
                 <AiFillCheckCircle color="rgb(239 68 68)" size="2rem" />
                 <div>
-                  <h1 className="font-bold text-md md:text-lg lg:text-xl">
-                    Pelayanan Rawat Jalan
-                  </h1>
+                  <h1 className="font-bold text-md md:text-lg lg:text-xl">Pelayanan Rawat Jalan</h1>
                   Pemeriksaan Umum: Senin - Sabtu <br />
                   Pemeriksaan Kesehatan Gigi & Mulut: Senin - Kamis <br />
                   Pemeriksaan MTBS: Senin - Sabtu <br />
@@ -57,11 +55,11 @@ export default function JadwalLayanan() {
                 </div>
               </div>
 
-              <a href="/pelayanan24">
+              <Link href="/pelayanan24">
                 <Button className="transition-all bg-red-800 hover:translate-y-[-0.5rem] hover:bg-red-600 p-5 w-full md:w-[60%] font-bold mt-10 lg:mt-14 flex">
                   Jadwal Lengkap Pelayanan
                 </Button>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

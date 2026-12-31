@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { BiChevronLeft, BiLogoGraphql } from "react-icons/bi";
+import { useState } from "react";
+import { BiChevronLeft } from "react-icons/bi";
 import { usePathname } from "next/navigation";
 
 import { Menus } from "@/constant";
@@ -50,9 +50,7 @@ export default function Sidebar() {
                 } `}
               >
                 <div>{Menu.src}</div>
-                <span
-                  className={`${!open && "scale-0"} origin-left duration-200`}
-                >
+                <span className={`${!open && "scale-0"} origin-left duration-200`}>
                   {Menu.title}
                 </span>
               </li>
