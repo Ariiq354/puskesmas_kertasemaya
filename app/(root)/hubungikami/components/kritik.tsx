@@ -1,21 +1,15 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import { z } from "zod";
-import { send } from "@emailjs/browser";
+import axios, { isAxiosError } from "axios";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-
-const formSchema = z.object({
-  username: z.string().min(3).max(255),
-  email: z.email(),
-  number: z.string().min(10).max(20),
-  message: z.string().min(5),
-});
+import { kritikSchema } from "@/validator/kritik";
 
 export default function Kritik() {
   const form = useForm({
@@ -26,22 +20,19 @@ export default function Kritik() {
       message: "",
     },
     validators: {
-      onSubmit: formSchema,
+      onSubmit: kritikSchema,
     },
     onSubmit: async ({ value }) => {
       try {
-        await send(
-          process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "service_y5h1ja3",
-          process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "template_5brviu6",
-          value,
-          {
-            publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "Zc7_12fsMNiVT6Agi",
-          },
-        );
-        toast.success("pesan terkirim");
+        await axios.post("/api/kritik", value);
+        toast.success("Pesan terkirim");
         form.reset();
-      } catch {
-        toast.error("Error");
+      } catch (err) {
+        const message =
+          isAxiosError<{ error?: string }>(err) && err.response?.data?.error
+            ? err.response.data.error
+            : "Gagal mengirim pesan";
+        toast.error(message);
       }
     },
   });
@@ -168,6 +159,7 @@ export default function Kritik() {
                 className="bg-red-700 hover:bg-red-600 w-full text-lg"
                 type="submit"
               >
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Kirim Pesan
               </Button>
             )}

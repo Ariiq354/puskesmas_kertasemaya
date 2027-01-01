@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
         port: "",
-        pathname: "/dsds3j1bi/image/upload/**",
+        pathname: "/*/image/upload/**",
       },
     ],
   },
