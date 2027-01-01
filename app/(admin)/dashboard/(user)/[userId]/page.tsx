@@ -12,7 +12,7 @@ const Dashboard = async ({ params }: { params: Promise<{ userId: string }> }) =>
 
   const user = Number.isNaN(parsedId)
     ? null
-    : ((await db.select().from(tbUser).where(eq(tbUser.id_user, parsedId)).limit(1))[0] ?? null);
+    : ((await db.select().from(tbUser).where(eq(tbUser.idUser, parsedId)).limit(1))[0] ?? null);
 
   return (
     <div className="flex-col">

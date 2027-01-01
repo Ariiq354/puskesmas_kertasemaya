@@ -53,7 +53,7 @@ export const FotoForm: React.FC<FotoFormProps> = ({ initialData }) => {
         if (initialData) {
           await axios.patch("/api/galeri", {
             ...value,
-            id_galeri: initialData.id_galeri,
+            idGaleri: initialData.idGaleri,
           });
         } else {
           await axios.post("/api/galeri", { ...value, jenis: "foto" });
@@ -73,7 +73,7 @@ export const FotoForm: React.FC<FotoFormProps> = ({ initialData }) => {
     try {
       setLoading(true);
       await axios.delete("/api/galeri", {
-        data: { id_galeri: initialData?.id_galeri },
+        data: { idGaleri: initialData?.idGaleri },
       });
       router.refresh();
       router.push("/dashboard/foto");

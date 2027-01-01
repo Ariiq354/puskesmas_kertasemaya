@@ -72,7 +72,7 @@ export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
         if (initialData) {
           await axios.patch("/api/user", {
             ...value,
-            id: initialData.id_user,
+            id: initialData.idUser,
           });
         } else {
           await axios.post("/api/user", value);
@@ -91,7 +91,7 @@ export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
   const onDelete = async () => {
     try {
       setLoading(true);
-      await axios.delete("/api/user", { data: { id: initialData?.id_user } });
+      await axios.delete("/api/user", { data: { id: initialData?.idUser } });
       router.refresh();
       router.push("/dashboard");
       toast.success("User deleted.");

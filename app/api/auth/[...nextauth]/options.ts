@@ -21,7 +21,7 @@ export const authOptions: NextAuthOptions = {
 
         const [user] = await db
           .select({
-            id: tbUser.id_user,
+            id: tbUser.idUser,
             username: tbUser.username,
             password: tbUser.password,
             role: tbUser.role,

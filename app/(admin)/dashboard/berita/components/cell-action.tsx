@@ -38,7 +38,7 @@ export const CellAction: React.FC<BeritaColumnProps> = ({ data }) => {
     try {
       setLoading(true);
       await axios.delete("/api/berita", {
-        data: { id_berita: data.id_berita },
+        data: { idBerita: data.idBerita },
       });
       toast.success("News deleted.");
       router.refresh();
@@ -66,12 +66,12 @@ export const CellAction: React.FC<BeritaColumnProps> = ({ data }) => {
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => onCopy(data.id_berita)}>
+            <DropdownMenuItem onClick={() => onCopy(data.idBerita)}>
               <Copy className="mr-2 h-4 w-4" /> Copy ID
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => router.push(`/dashboard/berita/${data.id_berita}`)}>
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/berita/${data.idBerita}`)}>
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setOpen(true)}>

@@ -9,14 +9,14 @@ import type { DataTableFeatures } from "@/components/ui/data-table";
 import { CellAction } from "./cell-action";
 
 export type FotoColumn = {
-  id_galeri: number;
+  idGaleri: number;
   path: string;
   nama: string;
 };
 
 export const columns: ColumnDef<DataTableFeatures, FotoColumn>[] = [
   {
-    accessorKey: "id_galeri",
+    accessorKey: "idGaleri",
     header: ({ column }) => {
       return (
         <Button

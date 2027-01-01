@@ -17,26 +17,26 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const parsedId = Number.parseInt(slug, 10);
   const data = Number.isNaN(parsedId)
     ? []
-    : await db.select().from(tbBerita).where(eq(tbBerita.id_berita, parsedId));
+    : await db.select().from(tbBerita).where(eq(tbBerita.idBerita, parsedId));
 
   return (
     <div>
       {data.map((item) => (
-        <div key={item.id_berita} className="container">
+        <div key={item.idBerita} className="container">
           <div className="overflow-hidden lg:px-40 py-10">
             {/* Title */}
             <h2 className="text-3xl lg:text-5xl text-start font-semibold py-4">{item.nama}</h2>
 
             {/* Author and Date */}
             <div className="text-gray-600 text-sm py-4">
-              {item.penulis} - {formatDateToDDMMYYYY(item.created_at)}
+              {item.penulis} - {formatDateToDDMMYYYY(item.createdAt)}
             </div>
 
             {/* Image */}
             <Image
               width={1000}
               height={1000}
-              src={item.path_image}
+              src={item.pathImage}
               alt="News"
               className="w-full object-cover"
             />

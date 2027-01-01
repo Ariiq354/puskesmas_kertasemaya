@@ -42,7 +42,7 @@ export const CellAction: React.FC<TestimoniColumnProps> = ({ data }) => {
     try {
       setLoading(true);
       await axios.delete("/api/testimoni", {
-        data: { id_testimoni: data.id_testimoni },
+        data: { idTestimoni: data.idTestimoni },
       });
       toast.success("Testimoni deleted.");
       router.refresh();
@@ -80,17 +80,15 @@ export const CellAction: React.FC<TestimoniColumnProps> = ({ data }) => {
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => onCopy(data.id_testimoni)}>
+            <DropdownMenuItem onClick={() => onCopy(data.idTestimoni)}>
               <Copy className="mr-2 h-4 w-4" /> Copy ID
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={() => router.push(`/dashboard/testimoni/${data.id_testimoni}`)}
-          >
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/testimoni/${data.idTestimoni}`)}>
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => onView(data.path_image)}>
+          <DropdownMenuItem onClick={() => onView(data.pathImage)}>
             <View className="mr-2 h-4 w-4" /> View
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setOpen(true)}>

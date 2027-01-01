@@ -42,7 +42,7 @@ export const CellAction: React.FC<FotoColumnProps> = ({ data }) => {
     try {
       setLoading(true);
       await axios.delete("/api/galeri", {
-        data: { id_galeri: data.id_galeri },
+        data: { idGaleri: data.idGaleri },
       });
       toast.success("Foto deleted.");
       router.refresh();
@@ -78,12 +78,12 @@ export const CellAction: React.FC<FotoColumnProps> = ({ data }) => {
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => onCopy(data.id_galeri)}>
+            <DropdownMenuItem onClick={() => onCopy(data.idGaleri)}>
               <Copy className="mr-2 h-4 w-4" /> Copy ID
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => router.push(`/dashboard/foto/${data.id_galeri}`)}>
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/foto/${data.idGaleri}`)}>
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onView(data.path)}>

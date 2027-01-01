@@ -37,9 +37,9 @@ export async function DELETE(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { id_galeri } = body;
+  const { idGaleri } = body;
 
-  const [galeri] = await db.delete(tbGaleri).where(eq(tbGaleri.id_galeri, id_galeri)).returning();
+  const [galeri] = await db.delete(tbGaleri).where(eq(tbGaleri.idGaleri, idGaleri)).returning();
 
   return NextResponse.json(galeri);
 }
@@ -52,7 +52,7 @@ export async function PATCH(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { id_galeri, nama, jenis, path, konten } = body;
+  const { idGaleri, nama, jenis, path, konten } = body;
 
   const [galeri] = await db
     .update(tbGaleri)
@@ -62,7 +62,7 @@ export async function PATCH(req: NextRequest) {
       path,
       konten,
     })
-    .where(eq(tbGaleri.id_galeri, id_galeri))
+    .where(eq(tbGaleri.idGaleri, idGaleri))
     .returning();
 
   return NextResponse.json(galeri);

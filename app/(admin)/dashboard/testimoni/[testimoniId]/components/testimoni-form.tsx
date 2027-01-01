@@ -19,7 +19,7 @@ import ImageUpload from "@/components/ui/image-upload";
 import { Textarea } from "@/components/ui/textarea";
 
 const formSchema = z.object({
-  path_image: z.string().min(1, "Image is required"),
+  pathImage: z.string().min(1, "Image is required"),
   nama: z.string().min(1, "Nama is required"),
   message: z.string().min(1, "Testimoni is required"),
 });
@@ -41,7 +41,7 @@ export const TestimoniForm: React.FC<TestimoniFormProps> = ({ initialData }) => 
 
   const form = useForm({
     defaultValues: {
-      path_image: initialData?.path_image ?? "",
+      pathImage: initialData?.pathImage ?? "",
       nama: initialData?.nama ?? "",
       message: initialData?.message ?? "",
     },
@@ -54,7 +54,7 @@ export const TestimoniForm: React.FC<TestimoniFormProps> = ({ initialData }) => 
         if (initialData) {
           await axios.patch("/api/testimoni", {
             ...value,
-            id_testimoni: initialData.id_testimoni,
+            idTestimoni: initialData.idTestimoni,
           });
         } else {
           await axios.post("/api/testimoni", value);
@@ -74,7 +74,7 @@ export const TestimoniForm: React.FC<TestimoniFormProps> = ({ initialData }) => 
     try {
       setLoading(true);
       await axios.delete("/api/testimoni", {
-        data: { id_testimoni: initialData?.id_testimoni },
+        data: { idTestimoni: initialData?.idTestimoni },
       });
       router.refresh();
       router.push("/dashboard/testimoni");
@@ -112,7 +112,7 @@ export const TestimoniForm: React.FC<TestimoniFormProps> = ({ initialData }) => 
         className="space-y-8"
       >
         <FieldGroup>
-          <form.Field name="path_image">
+          <form.Field name="pathImage">
             {(field) => {
               const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
               return (

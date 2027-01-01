@@ -34,14 +34,14 @@ export default function Testimoni() {
             <div>Loading...</div>
           ) : (
             data.map((item) => (
-              <CarouselItem className="basis-1/3" key={item.id_testimoni}>
+              <CarouselItem className="basis-1/3" key={item.idTestimoni}>
                 <Card className="border-0 h-full">
                   <CardContent className="flex items-center justify-between flex-col p-4 h-full gap-4">
                     <div className="text-justify opacity-60">“{item.message}”</div>
                     <div className="flex justify-center items-center flex-col gap-4">
                       <div>
                         <Avatar className="w-20 h-20 border-4 border-red-700">
-                          <AvatarImage src={item.path_image} alt="person image" />
+                          <AvatarImage src={item.pathImage} alt="person image" />
                         </Avatar>
                       </div>
                       <div className="text-xl">{item.nama}</div>

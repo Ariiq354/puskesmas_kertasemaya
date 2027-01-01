@@ -53,7 +53,7 @@ export const CellAction: React.FC<VideoColumnProps> = ({ data }) => {
     try {
       setLoading(true);
       await axios.delete("/api/galeri", {
-        data: { id_galeri: data.id_galeri },
+        data: { idGaleri: data.idGaleri },
       });
       toast.success("Video deleted.");
       router.refresh();
@@ -89,7 +89,7 @@ export const CellAction: React.FC<VideoColumnProps> = ({ data }) => {
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => onCopy(data.id_galeri)}>
+            <DropdownMenuItem onClick={() => onCopy(data.idGaleri)}>
               <Copy className="mr-2 h-4 w-4" /> Copy ID
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => onLinkCopy(data.path)}>
@@ -97,7 +97,7 @@ export const CellAction: React.FC<VideoColumnProps> = ({ data }) => {
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => router.push(`/dashboard/video/${data.id_galeri}`)}>
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/video/${data.idGaleri}`)}>
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onView(data.path)}>

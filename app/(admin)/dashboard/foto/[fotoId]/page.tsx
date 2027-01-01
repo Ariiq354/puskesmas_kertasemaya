@@ -10,7 +10,7 @@ const Dashboard = async ({ params }: { params: Promise<{ fotoId: string }> }) =>
 
   const foto = Number.isNaN(parsedId)
     ? null
-    : ((await db.select().from(tbGaleri).where(eq(tbGaleri.id_galeri, parsedId)).limit(1))[0] ??
+    : ((await db.select().from(tbGaleri).where(eq(tbGaleri.idGaleri, parsedId)).limit(1))[0] ??
       null);
 
   return (

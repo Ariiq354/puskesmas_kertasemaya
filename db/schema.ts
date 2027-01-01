@@ -1,53 +1,53 @@
-import { cockroachTable, int4, string, timestamp } from "drizzle-orm/cockroach-core";
+import { integer, snakeCase, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
-export const tbUser = cockroachTable("tb_user", {
-  id_user: int4("id_user").primaryKey().generatedByDefaultAsIdentity(),
-  username: string("username", { length: 255 }).notNull().unique(),
-  email: string("email").notNull(),
-  password: string("password").notNull(),
-  role: string("role").notNull().default("0"),
-  created_at: timestamp("created_at").notNull().defaultNow(),
-  updated_at: timestamp("updated_at")
+export const tbUser = snakeCase.table("tb_user", {
+  idUser: integer().generatedByDefaultAsIdentity().primaryKey(),
+  username: varchar({ length: 255 }).notNull().unique(),
+  email: text().notNull(),
+  password: text().notNull(),
+  role: text().notNull().default("0"),
+  createdAt: timestamp().notNull().defaultNow(),
+  updatedAt: timestamp()
     .notNull()
     .defaultNow()
     .$onUpdate(() => new Date()),
 });
 
-export const tbGaleri = cockroachTable("tb_galeri", {
-  id_galeri: int4("id_galeri").primaryKey().generatedByDefaultAsIdentity(),
-  nama: string("nama").notNull(),
-  jenis: string("jenis").notNull(),
-  path: string("path").notNull(),
-  konten: string("konten").notNull(),
-  created_at: timestamp("created_at").notNull().defaultNow(),
-  updated_at: timestamp("updated_at")
+export const tbGaleri = snakeCase.table("tb_galeri", {
+  idGaleri: integer().generatedByDefaultAsIdentity().primaryKey(),
+  nama: text().notNull(),
+  jenis: text().notNull(),
+  path: text().notNull(),
+  konten: text().notNull(),
+  createdAt: timestamp().notNull().defaultNow(),
+  updatedAt: timestamp()
     .notNull()
     .defaultNow()
     .$onUpdate(() => new Date()),
 });
 
-export const tbBerita = cockroachTable("tb_berita", {
-  id_berita: int4("id_berita").primaryKey().generatedByDefaultAsIdentity(),
-  nama: string("nama").notNull(),
-  path_image: string("path_image").notNull(),
-  penulis: string("penulis").notNull(),
-  deskripsi: string("deskripsi").notNull(),
-  konten: string("konten").notNull(),
-  jenis: string("jenis").notNull().default("berita"),
-  created_at: timestamp("created_at").notNull().defaultNow(),
-  updated_at: timestamp("updated_at")
+export const tbBerita = snakeCase.table("tb_berita", {
+  idBerita: integer().generatedByDefaultAsIdentity().primaryKey(),
+  nama: text().notNull(),
+  pathImage: text().notNull(),
+  penulis: text().notNull(),
+  deskripsi: text().notNull(),
+  konten: text().notNull(),
+  jenis: text().notNull().default("berita"),
+  createdAt: timestamp().notNull().defaultNow(),
+  updatedAt: timestamp()
     .notNull()
     .defaultNow()
     .$onUpdate(() => new Date()),
 });
 
-export const tbTestimoni = cockroachTable("tb_testimoni", {
-  id_testimoni: int4("id_testimoni").primaryKey().generatedByDefaultAsIdentity(),
-  nama: string("nama").notNull(),
-  message: string("message").notNull(),
-  path_image: string("path_image").notNull(),
-  created_at: timestamp("created_at").notNull().defaultNow(),
-  updated_at: timestamp("updated_at")
+export const tbTestimoni = snakeCase.table("tb_testimoni", {
+  idTestimoni: integer().generatedByDefaultAsIdentity().primaryKey(),
+  nama: text().notNull(),
+  message: text().notNull(),
+  pathImage: text().notNull(),
+  createdAt: timestamp().notNull().defaultNow(),
+  updatedAt: timestamp()
     .notNull()
     .defaultNow()
     .$onUpdate(() => new Date()),

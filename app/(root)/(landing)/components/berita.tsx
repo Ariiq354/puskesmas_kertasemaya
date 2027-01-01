@@ -6,18 +6,18 @@ import { db } from "@/db";
 import { tbBerita } from "@/db/schema";
 
 export default async function Berita() {
-  const data = await db.select().from(tbBerita).orderBy(desc(tbBerita.created_at)).limit(4);
+  const data = await db.select().from(tbBerita).orderBy(desc(tbBerita.createdAt)).limit(4);
 
   return (
     <div className="container md:grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-10 my-10">
       {data.map((item) => (
         <div
-          key={item.id_berita}
+          key={item.idBerita}
           className="bg-white shadow-md rounded overflow-hidden max-w-sm mx-auto border-t-4 border-t-red-500 my-5 sm:my-0 flex flex-col justify-between"
         >
           <div>
             <Image
-              src={item.path_image}
+              src={item.pathImage}
               alt="Image"
               className="w-full h-[35vh] bg-cover image"
               width={500}
@@ -29,7 +29,7 @@ export default async function Berita() {
             </div>
           </div>
           <div className="p-4 bg-white flex justify-center">
-            <Link href={`/berita/${item.id_berita}`}>
+            <Link href={`/berita/${item.idBerita}`}>
               <button className="bg-white border-2 text-gray-600 px-4 py-2 rounded hover:border-red-400 hover:bg-red-400 hover:text-white duration-150">
                 Selengkapnya
               </button>

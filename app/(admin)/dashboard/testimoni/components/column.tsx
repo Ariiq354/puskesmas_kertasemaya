@@ -9,15 +9,15 @@ import type { DataTableFeatures } from "@/components/ui/data-table";
 import { CellAction } from "./cell-action";
 
 export type TestimoniColumn = {
-  id_testimoni: number;
-  path_image: string;
+  idTestimoni: number;
+  pathImage: string;
   message: string;
   nama: string;
 };
 
 export const columns: ColumnDef<DataTableFeatures, TestimoniColumn>[] = [
   {
-    accessorKey: "id_testimoni",
+    accessorKey: "idTestimoni",
     header: ({ column }) => {
       return (
         <Button

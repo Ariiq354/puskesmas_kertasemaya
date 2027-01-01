@@ -7,7 +7,7 @@ import Client from "./components/client";
 export const revalidate = 0;
 
 export default async function Galeri() {
-  const data = await db.select().from(tbGaleri).orderBy(desc(tbGaleri.created_at));
+  const data = await db.select().from(tbGaleri).orderBy(desc(tbGaleri.createdAt));
 
   return <Client data={data} />;
 }

@@ -11,7 +11,7 @@ const Dashboard = async ({ params }: { params: Promise<{ testimoniId: string }> 
   const testimoni = Number.isNaN(parsedId)
     ? null
     : ((
-        await db.select().from(tbTestimoni).where(eq(tbTestimoni.id_testimoni, parsedId)).limit(1)
+        await db.select().from(tbTestimoni).where(eq(tbTestimoni.idTestimoni, parsedId)).limit(1)
       )[0] ?? null);
 
   return (

@@ -7,7 +7,7 @@ export const revalidate = 0;
 export default async function Dashboard() {
   const data = await db
     .select({
-      id_user: tbUser.id_user,
+      idUser: tbUser.idUser,
       role: tbUser.role,
       username: tbUser.username,
       email: tbUser.email,

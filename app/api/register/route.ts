@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
   const { username, email, password } = body;
 
   const [exist] = await db
-    .select({ id_user: tbUser.id_user })
+    .select({ idUser: tbUser.idUser })
     .from(tbUser)
     .where(eq(tbUser.username, username))
     .limit(1);

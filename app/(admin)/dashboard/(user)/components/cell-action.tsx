@@ -37,7 +37,7 @@ export const CellAction: React.FC<UserColumnProps> = ({ data }) => {
   const onConfirm = async () => {
     try {
       setLoading(true);
-      await axios.delete("/api/user", { data: { id: data.id_user } });
+      await axios.delete("/api/user", { data: { id: data.idUser } });
       toast.success("User deleted.");
       router.refresh();
     } catch {
@@ -64,12 +64,12 @@ export const CellAction: React.FC<UserColumnProps> = ({ data }) => {
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => onCopy(data.id_user)}>
+            <DropdownMenuItem onClick={() => onCopy(data.idUser)}>
               <Copy className="mr-2 h-4 w-4" /> Copy ID
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => router.push(`/dashboard/${data.id_user}`)}>
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/${data.idUser}`)}>
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setOpen(true)}>

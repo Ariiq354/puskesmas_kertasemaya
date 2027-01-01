@@ -9,7 +9,7 @@ import type { DataTableFeatures } from "@/components/ui/data-table";
 import { CellAction } from "./cell-action";
 
 export type UserColumn = {
-  id_user: number;
+  idUser: number;
   username: string;
   email: string;
   role: string;
@@ -17,7 +17,7 @@ export type UserColumn = {
 
 export const columns: ColumnDef<DataTableFeatures, UserColumn>[] = [
   {
-    accessorKey: "id_user",
+    accessorKey: "idUser",
     header: ({ column }) => {
       return (
         <Button

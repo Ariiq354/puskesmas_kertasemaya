@@ -14,13 +14,13 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { nama, path_image, message } = body;
+  const { nama, pathImage, message } = body;
 
   const [testimoni] = await db
     .insert(tbTestimoni)
     .values({
       nama,
-      path_image,
+      pathImage,
       message,
     })
     .returning();
@@ -36,11 +36,11 @@ export async function DELETE(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { id_testimoni } = body;
+  const { idTestimoni } = body;
 
   const [testimoni] = await db
     .delete(tbTestimoni)
-    .where(eq(tbTestimoni.id_testimoni, id_testimoni))
+    .where(eq(tbTestimoni.idTestimoni, idTestimoni))
     .returning();
 
   return NextResponse.json(testimoni);
@@ -54,23 +54,23 @@ export async function PATCH(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { id_testimoni, nama, path_image, message } = body;
+  const { idTestimoni, nama, pathImage, message } = body;
 
   const [testimoni] = await db
     .update(tbTestimoni)
     .set({
       nama,
-      path_image,
+      pathImage,
       message,
     })
-    .where(eq(tbTestimoni.id_testimoni, id_testimoni))
+    .where(eq(tbTestimoni.idTestimoni, idTestimoni))
     .returning();
 
   return NextResponse.json(testimoni);
 }
 
 export async function GET() {
-  const data = await db.select().from(tbTestimoni).orderBy(desc(tbTestimoni.created_at)).limit(10);
+  const data = await db.select().from(tbTestimoni).orderBy(desc(tbTestimoni.createdAt)).limit(10);
 
   return NextResponse.json(data);
 }

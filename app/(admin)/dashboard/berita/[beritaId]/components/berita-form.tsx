@@ -27,7 +27,7 @@ import {
 
 const formSchema = z.object({
   nama: z.string().min(1, "Name is required"),
-  path_image: z.string().min(1, "Image is required"),
+  pathImage: z.string().min(1, "Image is required"),
   penulis: z.string().min(1, "Penulis is required"),
   jenis: z.string().min(1, "Type is required"),
   deskripsi: z.string().min(1, "Deskripsi is required"),
@@ -57,7 +57,7 @@ export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
   const form = useForm({
     defaultValues: {
       nama: initialData?.nama ?? "",
-      path_image: initialData?.path_image ?? "",
+      pathImage: initialData?.pathImage ?? "",
       penulis: initialData?.penulis ?? "",
       deskripsi: initialData?.deskripsi ?? "",
       jenis: initialData?.jenis ?? "berita",
@@ -72,7 +72,7 @@ export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
         if (initialData) {
           await axios.patch("/api/berita", {
             ...value,
-            id_berita: initialData.id_berita,
+            idBerita: initialData.idBerita,
           });
         } else {
           await axios.post("/api/berita", value);
@@ -92,7 +92,7 @@ export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
     try {
       setLoading(true);
       await axios.delete("/api/berita", {
-        data: { id_berita: initialData?.id_berita },
+        data: { idBerita: initialData?.idBerita },
       });
       router.refresh();
       router.push("/dashboard/berita");
@@ -130,7 +130,7 @@ export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
         className="space-y-8"
       >
         <FieldGroup>
-          <form.Field name="path_image">
+          <form.Field name="pathImage">
             {(field) => {
               const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
               return (

@@ -76,7 +76,7 @@ export default function Client({ data }: Props) {
         {currentData.map((item) =>
           item.jenis == "foto" ? (
             <Image
-              key={item.id_galeri}
+              key={item.idGaleri}
               src={item.path}
               alt={item.nama}
               width={300}
@@ -84,7 +84,7 @@ export default function Client({ data }: Props) {
               onClick={() => onViewImage(item.path, item.nama, item.konten)}
             />
           ) : (
-            <div key={item.id_galeri} className="flex flex-col gap-2 w-80">
+            <div key={item.idGaleri} className="flex flex-col gap-2 w-80">
               <iframe title={item.nama} src={item.path} allowFullScreen={true}></iframe>
               <div className="cutoffNama">{item.nama}</div>
             </div>

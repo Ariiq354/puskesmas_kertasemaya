@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   const { username, role, email, password } = body;
 
   const [exist] = await db
-    .select({ id_user: tbUser.id_user })
+    .select({ idUser: tbUser.idUser })
     .from(tbUser)
     .where(eq(tbUser.username, username))
     .limit(1);
@@ -52,7 +52,7 @@ export async function DELETE(req: NextRequest) {
   const body = await req.json();
   const { id } = body;
 
-  const [user] = await db.delete(tbUser).where(eq(tbUser.id_user, id)).returning();
+  const [user] = await db.delete(tbUser).where(eq(tbUser.idUser, id)).returning();
 
   return NextResponse.json(user);
 }
@@ -77,7 +77,7 @@ export async function PATCH(req: NextRequest) {
       role,
       password: hashedPassword,
     })
-    .where(eq(tbUser.id_user, id))
+    .where(eq(tbUser.idUser, id))
     .returning();
 
   return NextResponse.json(user);
