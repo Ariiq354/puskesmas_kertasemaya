@@ -8,7 +8,6 @@ import { useForm } from "@tanstack/react-form";
 import axios from "axios";
 import { toast } from "sonner";
 import { Loader2, Trash } from "lucide-react";
-import { Editor } from "@tinymce/tinymce-react";
 
 import { Heading } from "@/components/ui/heading";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -17,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { AlertModal } from "@/components/modal/alert-modal";
 import ImageUpload from "@/components/ui/image-upload";
+import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import {
   Select,
   SelectContent,
@@ -248,43 +248,13 @@ export const BeritaForm: React.FC<BeritaFormProps> = ({ initialData }) => {
                   <FieldLabel htmlFor={field.name} className="text-black">
                     Konten
                   </FieldLabel>
-                  <Editor
+                  <RichTextEditor
                     id={field.name}
                     value={field.state.value}
-                    onEditorChange={(content) => {
-                      field.handleChange(content);
-                    }}
-                    apiKey={
-                      process.env.NEXT_PUBLIC_TINYMCE_API_KEY ??
-                      "my1z8ahpmzkf3awiu3fo8o0f5ii9i4p1nrwsnidxa5c102xk"
-                    }
-                    init={{
-                      menubar: false,
-                      plugins: [
-                        "advlist",
-                        "autolink",
-                        "lists",
-                        "link",
-                        "image",
-                        "charmap",
-                        "preview",
-                        "anchor",
-                        "searchreplace",
-                        "visualblocks",
-                        "code",
-                        "fullscreen",
-                        "insertdatetime",
-                        "media",
-                        "table",
-                        "help",
-                        "wordcount",
-                      ],
-                      toolbar:
-                        "undo redo | blocks | " +
-                        "bold italic forecolor | alignleft aligncenter " +
-                        "alignright alignjustify | bullist numlist outdent indent | " +
-                        "removeformat | help",
-                    }}
+                    onChange={(content) => field.handleChange(content)}
+                    onBlur={field.handleBlur}
+                    disabled={loading}
+                    aria-invalid={isInvalid}
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>

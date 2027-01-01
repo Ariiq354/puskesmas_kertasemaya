@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {/* Content */}
             <div className="text-gray-600 py-2 text-justify pt-10">
               <div
-                className="whitespace-pre-wrap"
+                className="rich-text-content whitespace-pre-wrap"
                 dangerouslySetInnerHTML={{ __html: item.konten }}
               />
             </div>
