@@ -1,13 +1,12 @@
 import { eq } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
 
 import { db } from "@/db";
 import { tbBerita } from "@/db/schema";
-import { authOptions } from "../auth/[...nextauth]/options";
+import { getAdminSession } from "@/lib/auth-session";
 
 export async function POST(req: NextRequest) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
 
   if (!session) {
     return new NextResponse("Unauthenticated", { status: 403 });
@@ -32,7 +31,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
 
   if (!session) {
     return new NextResponse("Unauthenticated", { status: 403 });
@@ -47,7 +46,7 @@ export async function DELETE(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
 
   if (!session) {
     return new NextResponse("Unauthenticated", { status: 403 });

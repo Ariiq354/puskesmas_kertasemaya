@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "sonner";
-import axios, { AxiosError } from "axios";
 import { Loader2 } from "lucide-react";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { authClient } from "@/lib/auth-client";
 import { registerSchema } from "@/validator/auth";
 
 export default function Register() {
@@ -27,14 +27,20 @@ export default function Register() {
       onSubmit: registerSchema,
     },
     onSubmit: async ({ value }) => {
-      try {
-        await axios.post("/api/register", value);
-        toast.success("User has been registered!");
-        router.push("/login");
-      } catch (err) {
-        const axiosErr = err as AxiosError<string>;
-        toast.error(axiosErr.response?.data || "Something went wrong.");
+      const { error } = await authClient.signUp.email({
+        name: value.username,
+        username: value.username,
+        email: value.email,
+        password: value.password,
+      });
+
+      if (error) {
+        toast.error(error.message || "Something went wrong.");
+        return;
       }
+
+      toast.success("User has been registered!");
+      router.push("/login");
     },
   });
 

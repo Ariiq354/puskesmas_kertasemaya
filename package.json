@@ -15,10 +15,12 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "migrate:auth": "bun run script/migrate-auth.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@better-auth/drizzle-adapter": "^1.7.32",
     "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-table": "^9.3.8",
     "@tiptap/extension-text-align": "^3.35.4",
@@ -28,7 +30,7 @@
     "@tiptap/react": "^3.35.4",
     "@tiptap/starter-kit": "^3.35.4",
     "axios": "^1.23.0",
-    "bcrypt": "^6.0.0",
+    "better-auth": "^1.7.32",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
@@ -37,7 +39,6 @@
     "lucide-react": "^1.98.0",
     "motion": "^15.1.0",
     "next": "^16.5.3",
-    "next-auth": "^4.24.15",
     "next-cloudinary": "^7.1.2",
     "next-themes": "^0.4.6",
     "postgres": "^4.4.0",
@@ -54,7 +55,6 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/bcrypt": "^6.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

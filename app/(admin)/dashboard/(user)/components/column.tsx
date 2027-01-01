@@ -9,15 +9,15 @@ import type { DataTableFeatures } from "@/components/ui/data-table";
 import { CellAction } from "./cell-action";
 
 export type UserColumn = {
-  idUser: number;
-  username: string;
+  id: number;
+  username: string | null;
   email: string;
-  role: string;
+  role: string | null;
 };
 
 export const columns: ColumnDef<DataTableFeatures, UserColumn>[] = [
   {
-    accessorKey: "idUser",
+    accessorKey: "id",
     header: ({ column }) => {
       return (
         <Button
@@ -72,7 +72,7 @@ export const columns: ColumnDef<DataTableFeatures, UserColumn>[] = [
       );
     },
     cell: ({ cell }) => {
-      if (String(cell.getValue()) === "1") {
+      if (String(cell.getValue()) === "admin") {
         return <p>Admin</p>;
       }
       return <p>User</p>;

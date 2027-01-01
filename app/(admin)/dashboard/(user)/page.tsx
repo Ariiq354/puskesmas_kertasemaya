@@ -1,5 +1,5 @@
 import { db } from "@/db";
-import { tbUser } from "@/db/schema";
+import { user } from "@/db/schema";
 import { Client } from "./components/client";
 
 export const revalidate = 0;
@@ -7,12 +7,12 @@ export const revalidate = 0;
 export default async function Dashboard() {
   const data = await db
     .select({
-      idUser: tbUser.idUser,
-      role: tbUser.role,
-      username: tbUser.username,
-      email: tbUser.email,
+      id: user.id,
+      role: user.role,
+      username: user.username,
+      email: user.email,
     })
-    .from(tbUser);
+    .from(user);
 
   return (
     <div className="flex-col">

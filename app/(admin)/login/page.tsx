@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
-import { signIn } from "next-auth/react";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { authClient } from "@/lib/auth-client";
 import { loginSchema } from "@/validator/auth";
 
 export default function Login() {
@@ -25,15 +25,16 @@ export default function Login() {
       onSubmit: loginSchema,
     },
     onSubmit: async ({ value }) => {
-      const callback = await signIn("credentials", {
-        ...value,
-        redirect: false,
+      const { error } = await authClient.signIn.username({
+        username: value.username,
+        password: value.password,
       });
 
-      if (callback?.error) {
-        toast.error(callback.error);
+      if (error) {
+        toast.error(error.message || "Login failed.");
       } else {
         router.push("/dashboard");
+        router.refresh();
         toast.success("Logged in Successfully");
       }
     },

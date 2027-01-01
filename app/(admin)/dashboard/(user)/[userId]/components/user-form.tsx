@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
-import type { TbUser } from "@/db/schema";
+import type { User } from "@/db/schema";
 import { useForm } from "@tanstack/react-form";
-import axios from "axios";
+import axios, { isAxiosError } from "axios";
 import { toast } from "sonner";
 import { Loader2, Trash } from "lucide-react";
 
@@ -23,26 +23,42 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { AlertModal } from "@/components/modal/alert-modal";
 
-const formSchema = z.object({
+const baseFields = {
   username: z
     .string()
-    .min(3, "Username must contain at least 3 character")
-    .max(255, "Username max character reached"),
+    .trim()
+    .min(3, "Username must contain at least 3 characters")
+    .max(30, "Username must be at most 30 characters")
+    .regex(/^[a-zA-Z0-9_.]+$/, "Username can only contain letters, numbers, underscores, and dots"),
   email: z.email("Invalid email address"),
-  role: z.string().min(1, "Role is required"),
+  role: z.enum(["admin", "user"], { message: "Role is required" }),
+};
+
+const createSchema = z.object({
+  ...baseFields,
   password: z
     .string()
-    .min(6, "Password must contain at least 6 character")
+    .min(6, "Password must contain at least 6 characters")
     .max(100, "Password max character reached"),
 });
 
+const editSchema = z.object({
+  ...baseFields,
+  password: z
+    .string()
+    .max(100, "Password max character reached")
+    .refine((val) => val.length === 0 || val.length >= 6, {
+      message: "Password must contain at least 6 characters",
+    }),
+});
+
 const roleItems = {
-  "1": "Admin",
-  "0": "User",
+  admin: "Admin",
+  user: "User",
 } as const;
 
 interface UserFormProps {
-  initialData: TbUser | null;
+  initialData: User | null;
 }
 
 export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
@@ -60,11 +76,11 @@ export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
     defaultValues: {
       username: initialData?.username ?? "",
       email: initialData?.email ?? "",
-      role: initialData?.role ?? "",
+      role: (initialData?.role === "admin" ? "admin" : "user") as "admin" | "user",
       password: "",
     },
     validators: {
-      onSubmit: formSchema,
+      onSubmit: initialData ? editSchema : createSchema,
     },
     onSubmit: async ({ value }) => {
       try {
@@ -72,7 +88,8 @@ export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
         if (initialData) {
           await axios.patch("/api/user", {
             ...value,
-            id: initialData.idUser,
+            password: value.password || undefined,
+            id: initialData.id,
           });
         } else {
           await axios.post("/api/user", value);
@@ -80,8 +97,12 @@ export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
         router.refresh();
         router.push("/dashboard");
         toast.success(toastMessage);
-      } catch {
-        toast.error("Something went wrong.");
+      } catch (err) {
+        const message =
+          isAxiosError<string>(err) && typeof err.response?.data === "string"
+            ? err.response.data
+            : "Something went wrong.";
+        toast.error(message);
       } finally {
         setLoading(false);
       }
@@ -91,12 +112,16 @@ export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
   const onDelete = async () => {
     try {
       setLoading(true);
-      await axios.delete("/api/user", { data: { id: initialData?.idUser } });
+      await axios.delete("/api/user", { data: { id: initialData?.id } });
       router.refresh();
       router.push("/dashboard");
       toast.success("User deleted.");
-    } catch {
-      toast.error("Something went wrong");
+    } catch (err) {
+      const message =
+        isAxiosError<string>(err) && typeof err.response?.data === "string"
+          ? err.response.data
+          : "Something went wrong";
+      toast.error(message);
     } finally {
       setLoading(false);
       setOpen(false);
@@ -184,14 +209,18 @@ export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
                   <Select
                     items={roleItems}
                     value={field.state.value}
-                    onValueChange={(val) => field.handleChange(val ?? "")}
+                    onValueChange={(val) => {
+                      if (val === "admin" || val === "user") {
+                        field.handleChange(val);
+                      }
+                    }}
                   >
                     <SelectTrigger id={field.name} className="w-[180px]" aria-invalid={isInvalid}>
                       <SelectValue placeholder="Role" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="1">Admin</SelectItem>
-                      <SelectItem value="0">User</SelectItem>
+                      <SelectItem value="admin">Admin</SelectItem>
+                      <SelectItem value="user">User</SelectItem>
                     </SelectContent>
                   </Select>
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -205,13 +234,15 @@ export const UserForm: React.FC<UserFormProps> = ({ initialData }) => {
               return (
                 <Field data-invalid={isInvalid}>
                   <FieldLabel htmlFor={field.name} className="text-black">
-                    Password
+                    Password{initialData ? " (optional)" : ""}
                   </FieldLabel>
                   <Input
                     id={field.name}
                     name={field.name}
                     type="password"
-                    placeholder="Enter your password"
+                    placeholder={
+                      initialData ? "Leave blank to keep current password" : "Enter your password"
+                    }
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}

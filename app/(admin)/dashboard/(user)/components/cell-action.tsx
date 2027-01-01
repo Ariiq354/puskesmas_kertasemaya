@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Copy, Edit, MoreHorizontal, Trash } from "lucide-react";
 import { toast } from "sonner";
-import axios from "axios";
+import axios, { isAxiosError } from "axios";
 
 import {
   DropdownMenu,
@@ -37,11 +37,15 @@ export const CellAction: React.FC<UserColumnProps> = ({ data }) => {
   const onConfirm = async () => {
     try {
       setLoading(true);
-      await axios.delete("/api/user", { data: { id: data.idUser } });
+      await axios.delete("/api/user", { data: { id: data.id } });
       toast.success("User deleted.");
       router.refresh();
-    } catch {
-      toast.error("Something went wrong");
+    } catch (err) {
+      const message =
+        isAxiosError<string>(err) && typeof err.response?.data === "string"
+          ? err.response.data
+          : "Something went wrong";
+      toast.error(message);
     } finally {
       setOpen(false);
       setLoading(false);
@@ -64,12 +68,12 @@ export const CellAction: React.FC<UserColumnProps> = ({ data }) => {
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => onCopy(data.idUser)}>
+            <DropdownMenuItem onClick={() => onCopy(data.id)}>
               <Copy className="mr-2 h-4 w-4" /> Copy ID
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => router.push(`/dashboard/${data.idUser}`)}>
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/${data.id}`)}>
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setOpen(true)}>
